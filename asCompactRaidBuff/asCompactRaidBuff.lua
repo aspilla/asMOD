@@ -90,7 +90,7 @@ local function create_aurabutton(statusbar)
 end
 
 local function create_container(parent, unit, anchor, hdir, vdir)
-    local container = CreateFrame("AuraContainer", nil, parent, "CustomAuraContainerTemplate");
+    local container = CreateFrame("AuraContainer", nil, parent, "CustomAuraContainerTemplate"); ---@type any
     container:SetFlowLayoutAnchorPoint(anchor);
     container:SetFlowLayoutGrowthDirection(hdir, vdir);
     container:SetUnit(unit);
