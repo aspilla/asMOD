@@ -43,19 +43,17 @@
 - Stable 60+ FPS during Heroism/Bloodlust phases; brief minimum drops to 50 FPS during heavy AOE bursts.
 <iframe width="560" height="315" src="https://www.youtube.com/embed/X4GBWola1F0?si=flJ-I2Jr8w5_LUD3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## PC Test Environment (Reference Specs & Configuration)
+## PC Test Environment & Configuration
 - **CPU/GPU/RAM:** 7800X3D, RX 9070, DDR5 4800 32GB
-- **OS/Driver:** Windows 11 25H2 (Latest), Drivers up to date (Uses ISO Debloater, Core Isolation Off, Game Mode On; yields minor difference).
+- **OS/Driver:** Windows 11 26H2 (Latest), Drivers up to date (Core Isolation Off, Game Mode On).
 - **AMD Software Settings:** Off for all features except FSR (Enhanced Sync is recommended if the monitor lacks FreeSync/FSR support. For NVIDIA GPUs, most extra driver features can also be turned Off). If using a FreeSync monitor, set Frame Rate Target Control 2–3 FPS below the monitor's maximum refresh rate.
-![AMD setting](https://upload3.inven.co.kr/upload/2026/06/19/bbs/i1969365628.jpg?MW=800)
 
 ## References & Guides
 - [AMD Performance Optimization Guide](https://www.reddit.com/r/AMDHelp/comments/1lnxb8o/ultimate_amd_performance_fix_guide_stop_lag_fps/?share_id=siID34gkiYvcxnC8WBKZe&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1)
 - [RivaTuner Statistics Server (RTSS) Setup Guide](https://www.youtube.com/watch?v=WZJbTuBeVzE&si=AqgVnkDFQgKrZs2I)
 - [WoW In-Game Graphics Settings Optimization](https://www.youtube.com/watch?v=7v2tDNQc2Uo)
 - [Sound Channel CPU Overhead Analysis](https://youtube.com/watch?v=lZRBJ7VJXgM&si=oY9zuQpUZodQ9jpm)
-- [Windows Installation ISO Debloater](https://github.com/itsNileshHere/Windows-Iso-Debloater)
-- [Post-Windows Installation Optimization](https://winhance.net/)
+- [Post-Windows Installation Optimization](https://www.youtube.com/watch?v=9Nj9uAucgns)
 
 ## Recommended Hardware Setup for WoW (Reference)
 - **Monitor:** 4K resolution, 120Hz+, FreeSync / G-Sync support recommended. WoW uses many addons with fine text elements; 4K significantly improves text clarity and UI legibility.
@@ -108,21 +106,19 @@
 * 블러드 타임 60 FPS 이상 안정적 확보, 광역 구간 순간 최소 50 FPS
 <iframe width="560" height="315" src="https://www.youtube.com/embed/X4GBWola1F0?si=flJ-I2Jr8w5_LUD3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## PC 환경 (참고, 개발자 시스템 사향 및 설정)
+## 개발자 시스템 사향 및 설정
 * 7800x3d, Rx9070, DDR5 4800 32GB.
-* Windows 11 25H2 최신버전, Driver 최신. (Iso Debloater 사용, 코어격리 Off, 게임모드 On, 큰차이는 없음)
+* Windows 11 26H2 최신버전, Driver 최신. (코어격리 Off, 게임모드 On)
 * AMD 설정 : FSR 외 모두 Off (FSR 지원 모니터가 아닌경우 Enhanced Sync 추천, Nvidia의 경우 대부분의 Option는 Off 해도 무리 없을것으로 판단 됨), Free sync 모니터를 사용 중이라면, 프레임 속도 목표 제어는 모니터 주사율 보다 2~3정도 낮게
-![AMD setting](https://upload3.inven.co.kr/upload/2026/06/19/bbs/i1969365628.jpg?MW=800)
 
 ## 참고 자료
 * [AMD PC 최적화 설정 관련](https://www.reddit.com/r/AMDHelp/comments/1lnxb8o/ultimate_amd_performance_fix_guide_stop_lag_fps/?share_id=siID34gkiYvcxnC8WBKZe&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1)
 * [RTSS 설정 관련](https://www.youtube.com/watch?v=WZJbTuBeVzE&si=AqgVnkDFQgKrZs2I)
 * [와우 그래픽 설정 관련](https://www.youtube.com/watch?v=7v2tDNQc2Uo)
 * [사운드 채널 관련](https://youtube.com/watch?v=lZRBJ7VJXgM&si=oY9zuQpUZodQ9jpm)
-* [Windows 설치 iso 최적화](https://github.com/itsNileshHere/Windows-Iso-Debloater)
-* [Windows 설치 후 최적화](https://winhance.net/)
+* [Windows 설치 후 최적화](https://www.youtube.com/watch?v=9Nj9uAucgns)
 
-## 와우 추천 System (참고)
+## 와우 추천 System
 * 모니터 : 4K 이상, 120Hz, FSR 지원 (G-Sync 지원) 추천 : 와우는 애드온을 많이 사용하여 화면에 글씨가 많음, 4K 모니터 사용시 가시성에 큰 도움이 됨.
 * CPU : 와우는 CPU 자원이 중요하여 CPU 에 투자하는 것을 추전, 7800x3d 이상 추천.
 * 그래픽 카드 : 4K 모니터 사용시 Rx9070, 16GB VRAM 이상, QHD 모니터 사용시 12GB VRAM 이상 그래픽 카드 추천, 그래픽 카드는 CPU 성능 부족으로 100% 사용이 안되므로 와우만 한다면 너무 좋은 그래픽 카드는 필요 없음.
