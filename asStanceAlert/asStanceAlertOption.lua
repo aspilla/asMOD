@@ -97,7 +97,12 @@ function ns.SetupOptionPanels()
 
     EventRegistry:RegisterCallback("SettingsPanel.OnHide", function()
         if bupdated then
-            ReloadUI();
+            if (GetLocale() == "koKR") then
+                DEFAULT_CHAT_FRAME:AddMessage("asMOD 옵션이 변경 되었습니다. `/reload`로 UI 재시작 필요.");
+            else
+                DEFAULT_CHAT_FRAME:AddMessage("asMOD Options are changed. UI reload is required, using `/reload`.");
+            end
         end
+
     end);
 end
