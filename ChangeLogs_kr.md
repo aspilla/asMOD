@@ -2,6 +2,9 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261129 Update
+- 12.1.7 지원
+
 ## 261125 Update
 
 ### asCooldownPulse
