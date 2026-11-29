@@ -3,7 +3,7 @@
 ## Title: |cffff3399as|rPowerInfusion
 ## Notes: Display Power Infusion
 ## Notes-koKR: 마력 주입 표시
-## Version : 260929
+## Version : 261129
 ## SavedVariablesPerCharacter: APOI_Options, APOI_Positions
 ## IconTexture: Interface\Icons\Inv_10_inscription3_darkmoondeckbox_black.blp
 ## Category: asMOD

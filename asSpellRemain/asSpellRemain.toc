@@ -3,7 +3,7 @@
 ## Title: |cffff3399as|rSpellRemain
 ## Notes: Spell Cooldown Remaining Time Tracker
 ## Notes-koKR: 스킬 쿨 남은시간 추적
-## Version : 260925
+## Version : 261129
 ## SavedVariablesPerCharacter: ASPR_Options, ASPR_Positions, ASPR_SpellList
 ## IconTexture: Interface\Icons\Inv_10_inscription3_darkmoondeckbox_black.blp
 ## Category: asMOD
