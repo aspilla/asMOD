@@ -3,7 +3,7 @@
 };
 
 local function getglobal(var)
-	return _G[var];
+    return _G[var];
 end
 
 local function check_name(name)

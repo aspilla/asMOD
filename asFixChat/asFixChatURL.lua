@@ -2,30 +2,30 @@
 
 --we replace the default setitemref and use it to parse links for alt invite and url copy
 local function asSetItemRef(link, ...)
-	local linktype, value = link:match("(%a+):(.+)")
-	if (linktype == "url") then
-		local eb = LAST_ACTIVE_CHAT_EDIT_BOX or ChatFrame1EditBox
-		if not eb then return end
-		eb:SetText(value)
-		eb:SetFocus()
-		eb:HighlightText()
-		if not eb:IsShown() then eb:Show() end
-	end
+    local linktype, value = link:match("(%a+):(.+)")
+    if (linktype == "url") then
+        local eb = LAST_ACTIVE_CHAT_EDIT_BOX or ChatFrame1EditBox
+        if not eb then return end
+        eb:SetText(value)
+        eb:SetFocus()
+        eb:HighlightText()
+        if not eb:IsShown() then eb:Show() end
+    end
 end
 
 local function asMOD_AddMessageFilter(self, event, text, ...)
-	if not text or issecretvalue(text) then
-		return false, text, ...
-	end
+    if not text or issecretvalue(text) then
+        return false, text, ...
+    end
 
-	local urlPattern = '([wWhH][wWtT][wWtT][%.pP]%S+[^%s%.,;:!%?%)%]%>%"\'])'
+    local urlPattern = '([wWhH][wWtT][wWtT][%.pP]%S+[^%s%.,;:!%?%)%]%>%"\'])'
 
-	if text:find(urlPattern) then
-		text = text:gsub(urlPattern, '|cffffdd00|Hurl:%1|h[%1]|h|r')
-		return false, text, ...
-	end
+    if text:find(urlPattern) then
+        text = text:gsub(urlPattern, '|cffffdd00|Hurl:%1|h[%1]|h|r')
+        return false, text, ...
+    end
 
-	return false, text, ...
+    return false, text, ...
 end
 
 ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_CHANNEL", asMOD_AddMessageFilter)

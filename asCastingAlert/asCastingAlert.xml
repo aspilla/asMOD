@@ -1,44 +1,44 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
 ..\Blizzard_SharedXML\UI.xsd">
-	<Frame name="asCastingAlertTemplate" virtual="true" enableMouse="false" frameStrata="LOW">
-		<Layers>
-			<Layer level="BACKGROUND">
-				<Texture parentKey="icon" setAllPoints="true" />
-			</Layer>
-			<Layer level="ARTWORK" textureSubLevel="6">
-				<Texture parentKey="border" setAllPoints="true" file="Interface\Addons\asCastingAlert\border.tga"/>
-			</Layer>
-			<Layer level="ARTWORK" textureSubLevel="7">
-				<Texture parentKey="important" setAllPoints="true" file="Interface\Addons\asCastingAlert\border.tga"/>
-			</Layer>
-		</Layers>
-		<Frames>
-			<Cooldown parentKey="cooldown" inherits="CooldownFrameTemplate" reverse="false" drawEdge="true" hidden="true" enableMouse="false">
-			</Cooldown>
-		</Frames>
-	</Frame>
-	<Frame name="asCAVanishTemplate" virtual="true" enableMouse="false" frameStrata="LOW" frameLevel="1000">
-		<Layers>
-			<Layer level="BACKGROUND">
-				<Texture parentKey="icon" setAllPoints="true"/>
-			</Layer>
-			<Layer level="BACKGROUND">
-				<Texture parentKey="icon_desaturated" setAllPoints="true"/>
-			</Layer>
-			<Layer level="ARTWORK" textureSubLevel="7">
-				<Texture parentKey="border" setAllPoints="true" file="Interface\Addons\asCastingAlert\border.tga"/>
-			</Layer>
-		</Layers>
-		<Frames>
-			<Cooldown parentKey="cooldown" inherits="CooldownFrameTemplate" reverse="false" hidden="true">
-				<Anchors>
-					<Anchor point="CENTER">
-						<Offset>
-							<AbsDimension x="0" y="-1"/>
-						</Offset>
-					</Anchor>
-				</Anchors>
-			</Cooldown>
-		</Frames>
-	</Frame>
+    <Frame name="asCastingAlertTemplate" virtual="true" enableMouse="false" frameStrata="LOW">
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="icon" setAllPoints="true" />
+            </Layer>
+            <Layer level="ARTWORK" textureSubLevel="6">
+                <Texture parentKey="border" setAllPoints="true" file="Interface\Addons\asCastingAlert\border.tga"/>
+            </Layer>
+            <Layer level="ARTWORK" textureSubLevel="7">
+                <Texture parentKey="important" setAllPoints="true" file="Interface\Addons\asCastingAlert\border.tga"/>
+            </Layer>
+        </Layers>
+        <Frames>
+            <Cooldown parentKey="cooldown" inherits="CooldownFrameTemplate" reverse="false" drawEdge="true" hidden="true" enableMouse="false">
+            </Cooldown>
+        </Frames>
+    </Frame>
+    <Frame name="asCAVanishTemplate" virtual="true" enableMouse="false" frameStrata="LOW" frameLevel="1000">
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="icon" setAllPoints="true"/>
+            </Layer>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="icon_desaturated" setAllPoints="true"/>
+            </Layer>
+            <Layer level="ARTWORK" textureSubLevel="7">
+                <Texture parentKey="border" setAllPoints="true" file="Interface\Addons\asCastingAlert\border.tga"/>
+            </Layer>
+        </Layers>
+        <Frames>
+            <Cooldown parentKey="cooldown" inherits="CooldownFrameTemplate" reverse="false" hidden="true">
+                <Anchors>
+                    <Anchor point="CENTER">
+                        <Offset>
+                            <AbsDimension x="0" y="-1"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+            </Cooldown>
+        </Frames>
+    </Frame>
 </Ui>

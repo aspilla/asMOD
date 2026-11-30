@@ -119,7 +119,7 @@ local function on_update()
                 local castbar        = main_frame.bars[i];
                 local frameicon      = castbar.button.icon;
                 local text           = castbar.name;
-                local bar			 = castbar.bar;
+                local bar            = castbar.bar;
                 local targetname     = castbar.targetname;
                 local mark           = castbar.mark;
                 local bchannel       = castingInfo.bchannel;
@@ -231,7 +231,7 @@ local function update_castbar(castbar)
 end
 
 local function setup_castbar()
-	local castbar = CreateFrame("Frame", nil, UIParent);
+    local castbar = CreateFrame("Frame", nil, UIParent);
     castbar:SetFrameStrata("LOW");
     castbar:SetAlpha(configs.alpha);
     castbar:SetHeight(configs.height);

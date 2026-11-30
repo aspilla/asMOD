@@ -1,112 +1,112 @@
 ﻿local _, ns = ...;
 
 local configs = {
-	size = 40,
-	xpoint = -60,
-	ypoint = 0,
-	alpha = 0.9,
-	fontsize = 14,
+    size = 40,
+    xpoint = -60,
+    ypoint = 0,
+    alpha = 0.9,
+    fontsize = 14,
 }
 
 local main_frame = CreateFrame("Button", nil, UIParent, "asNextSkillFrameTemplate");
 ns.main_frame = main_frame;
 
 local function get_spellhotkey(spellid)
-	local text = ns.hotkeys[spellid];
-	if text then
-		return text;
-	end
+    local text = ns.hotkeys[spellid];
+    if text then
+        return text;
+    end
 
-	local slots = C_ActionBar.FindSpellActionButtons(spellid)
-	if slots and #slots > 0 then
-		for _, slot in ipairs(slots) do
-			local scanslot = slot
-			if (slot > 72 and slot <= 132) or (slot > 12 and slot <= 24) then
-				scanslot = (slot - 1) % 12 + 1;
-			end
+    local slots = C_ActionBar.FindSpellActionButtons(spellid)
+    if slots and #slots > 0 then
+        for _, slot in ipairs(slots) do
+            local scanslot = slot
+            if (slot > 72 and slot <= 132) or (slot > 12 and slot <= 24) then
+                scanslot = (slot - 1) % 12 + 1;
+            end
 
-			text = ns.hotkeyslots[scanslot];
-			if text then
-				ns.hotkeys[spellid] = text;
-				return text;
-			end
-		end
-	end
+            text = ns.hotkeyslots[scanslot];
+            if text then
+                ns.hotkeys[spellid] = text;
+                return text;
+            end
+        end
+    end
 
-	return nil;
+    return nil;
 end
 
 
 
 local function set_cooldownframe(cooldown, durationobject, enable)
-	if enable and durationobject then
-		cooldown:SetDrawEdge(nil);
-		cooldown:SetCooldownFromDurationObject(durationobject);
-	else
-		cooldown:Clear();
-	end
+    if enable and durationobject then
+        cooldown:SetDrawEdge(nil);
+        cooldown:SetCooldownFromDurationObject(durationobject);
+    else
+        cooldown:Clear();
+    end
 end
 
 
 local function on_update()
-	local nextspellid = C_AssistedCombat.GetNextCastSpell(ns.options.AssistShowOnly);
+    local nextspellid = C_AssistedCombat.GetNextCastSpell(ns.options.AssistShowOnly);
 
-	if nextspellid then
-		local info = C_Spell.GetSpellInfo(nextspellid);
-		if info then
-			main_frame.icon:SetTexture(info.iconID);
+    if nextspellid then
+        local info = C_Spell.GetSpellInfo(nextspellid);
+        if info then
+            main_frame.icon:SetTexture(info.iconID);
 
-			local durationobj = C_Spell.GetSpellCooldownDuration(nextspellid);
-			if durationobj then
-			    main_frame.cooldown:Show();
-				set_cooldownframe(main_frame.cooldown, durationobj, true);
-			else
-				main_frame.cooldown:Hide();
-			end
+            local durationobj = C_Spell.GetSpellCooldownDuration(nextspellid);
+            if durationobj then
+                main_frame.cooldown:Show();
+                set_cooldownframe(main_frame.cooldown, durationobj, true);
+            else
+                main_frame.cooldown:Hide();
+            end
 
-			local keytext = get_spellhotkey(nextspellid);
-			if ns.options.ShowHotKey and keytext and keytext ~= "●" then
-				main_frame.keytext:SetText(keytext)
-				main_frame.keytext:Show();
-			else
-				main_frame.keytext:Hide();
-			end
-			main_frame:Show();
-		else
-			main_frame:Hide();
-		end
-	end
+            local keytext = get_spellhotkey(nextspellid);
+            if ns.options.ShowHotKey and keytext and keytext ~= "●" then
+                main_frame.keytext:SetText(keytext)
+                main_frame.keytext:Show();
+            else
+                main_frame.keytext:Hide();
+            end
+            main_frame:Show();
+        else
+            main_frame:Hide();
+        end
+    end
 end
 
 local function on_event(self, event)
-	if event == "UPDATE_BINDINGS" then
-		ns.check_hotkeys();
-	else
-		wipe(ns.hotkeys);
-	end
+    if event == "UPDATE_BINDINGS" then
+        ns.check_hotkeys();
+    else
+        wipe(ns.hotkeys);
+    end
 end
 
 local function init()
-	ns.setup_option();
+    ns.setup_option();
 
 
-	local libasConfig = LibStub:GetLibrary("LibasConfig", true);
+    local libasConfig = LibStub:GetLibrary("LibasConfig", true);
 
-	if libasConfig then
-		libasConfig.load_position(main_frame, "asNextSkill", ASNS_Positions);
-	end
+    if libasConfig then
+        libasConfig.load_position(main_frame, "asNextSkill", ASNS_Positions);
+    end
 
-	ns.main_frame:SetScale(ns.options.UIScale);
+    ns.main_frame:SetScale(ns.options.UIScale);
 
-	ns.check_hotkeys();
-	main_frame:RegisterEvent("PLAYER_ENTERING_WORLD");
-	main_frame:RegisterEvent("TRAIT_CONFIG_UPDATED");
-	main_frame:RegisterEvent("TRAIT_CONFIG_LIST_UPDATED");
-	main_frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
-	main_frame:RegisterEvent("UPDATE_BINDINGS");
+    ns.check_hotkeys();
+    main_frame:RegisterEvent("PLAYER_ENTERING_WORLD");
+    main_frame:RegisterEvent("TRAIT_CONFIG_UPDATED");
+    main_frame:RegisterEvent("TRAIT_CONFIG_LIST_UPDATED");
+    main_frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
+    main_frame:RegisterEvent("UPDATE_BINDINGS");
 
-	main_frame:SetScript("OnEvent", on_event);
-	C_Timer.NewTicker(0.2, on_update);
+    main_frame:SetScript("OnEvent", on_event);
+    C_Timer.NewTicker(0.2, on_update);
 end
 
 main_frame:SetFrameStrata("LOW");
@@ -119,17 +119,17 @@ main_frame.cooldown:SetHideCountdownNumbers(false);
 main_frame.cooldown:SetDrawSwipe(true);
 
 if ns.options.MillisecondsThreshold then
-	main_frame.cooldown:SetCountdownMillisecondsThreshold(ns.options.MillisecondsThreshold);
+    main_frame.cooldown:SetCountdownMillisecondsThreshold(ns.options.MillisecondsThreshold);
 end
 
 for _, r in next, { main_frame.cooldown:GetRegions() } do
-	if r:GetObjectType() == "FontString" then
-		r:SetFont(STANDARD_TEXT_FONT, configs.fontsize, "OUTLINE");
-		r:ClearAllPoints();
-		r:SetPoint("TOP", 0, 5);
-		r:SetDrawLayer("OVERLAY");
-		break;
-	end
+    if r:GetObjectType() == "FontString" then
+        r:SetFont(STANDARD_TEXT_FONT, configs.fontsize, "OUTLINE");
+        r:ClearAllPoints();
+        r:SetPoint("TOP", 0, 5);
+        r:SetDrawLayer("OVERLAY");
+        break;
+    end
 end
 main_frame.cooldown:Show();
 

@@ -84,7 +84,7 @@ function ns.setup_power()
 end
 
 function ns.clear_power()
-	if timer then
-		timer:Cancel();
-	end
+    if timer then
+        timer:Cancel();
+    end
 end

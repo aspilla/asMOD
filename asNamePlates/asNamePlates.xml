@@ -1,17 +1,17 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
 ..\Blizzard_SharedXML\UI.xsd">
-	<Frame name="asNamePlatesBuffFrameTemplate" virtual="true" enableMouse="true" frameStrata="LOW" frameLevel="1000">
-		<Layers>
-			<Layer level="BACKGROUND">
-				<Texture parentKey="icon" setAllPoints="true"/>
-			</Layer>
-			<Layer level="ARTWORK" textureSubLevel="7">
-				<Texture parentKey="border" setAllPoints="true" file="Interface\Addons\asNamePlates\border.tga"/>
-			</Layer>
-		</Layers>
-	</Frame>
-	<Texture name="asNamePlatesTemplate" virtual="true" atlas="UI-HUD-CoolDownManager-Bar">
-	</Texture>
-	<Texture name="asNamePlates2Template" virtual="true" atlas="RaidFrame-Hp-Fill">
-	</Texture>
+    <Frame name="asNamePlatesBuffFrameTemplate" virtual="true" enableMouse="true" frameStrata="LOW" frameLevel="1000">
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="icon" setAllPoints="true"/>
+            </Layer>
+            <Layer level="ARTWORK" textureSubLevel="7">
+                <Texture parentKey="border" setAllPoints="true" file="Interface\Addons\asNamePlates\border.tga"/>
+            </Layer>
+        </Layers>
+    </Frame>
+    <Texture name="asNamePlatesTemplate" virtual="true" atlas="UI-HUD-CoolDownManager-Bar">
+    </Texture>
+    <Texture name="asNamePlates2Template" virtual="true" atlas="RaidFrame-Hp-Fill">
+    </Texture>
 </Ui>
