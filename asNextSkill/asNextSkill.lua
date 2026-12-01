@@ -1,5 +1,10 @@
 ﻿local _, ns = ...;
 
+---@class asNextSkillFrameTemplate : Frame
+---@field icon Texture
+---@field border Texture
+---@field cooldown Cooldown | CooldownFrameTemplate
+---@field keytext FontString
 local configs = {
     size = 40,
     xpoint = -60,
@@ -17,7 +22,8 @@ local function get_spellhotkey(spellid)
         return text;
     end
 
-    local slots = C_ActionBar.FindSpellActionButtons(spellid)
+    local slots = C_ActionBar.FindSpellActionButtons(spellid , Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
+
     if slots and #slots > 0 then
         for _, slot in ipairs(slots) do
             local scanslot = slot

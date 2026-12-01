@@ -130,7 +130,7 @@ local function get_spellhotkey(spellid)
         return text;
     end
 
-    local slots = C_ActionBar.FindSpellActionButtons(spellid)
+    local slots = C_ActionBar.FindSpellActionButtons(spellid, Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
     if slots and #slots > 0 then
         for _, slot in ipairs(slots) do
             local scanslot = slot
