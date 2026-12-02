@@ -14,6 +14,9 @@
             <Layer level="OVERLAY">
                 <FontString parentKey="count" justifyH="RIGHT"/>
             </Layer>
+            <Layer level="OVERLAY">
+                <FontString parentKey="hotkey" justifyH="RIGHT"/>
+            </Layer>
         </Layers>
         <Frames>
             <Cooldown inherits="CooldownFrameTemplate" parentKey="cooldown" reverse="false" drawEdge="true" hidden="true" frameLevel="1000">

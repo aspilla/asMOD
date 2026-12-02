@@ -9,6 +9,7 @@ local Options_Default = {
     ShowSpells = true,
     SpellSize = 28,
     MillisecondsThreshold = 3,
+    ShowHotKey = true,
 };
 
 local L = {
@@ -19,6 +20,7 @@ local L = {
     ItemSize = "Icon size for potion/Healthstone cooldowns.",
     ShowSpells = "Toggle display of skill cooldown tracking.",
     SpellSize = "Icon size for skill cooldown tracking.",
+    ShowHotKey = "Display hotkey",
     MillisecondsThreshold =
     "The time threshold at which the remaining cooldown begins displaying in 0.1-second increments.",
     SpellList = "Defensive Spell List",
@@ -40,6 +42,7 @@ if GetLocale() == "koKR" then
         ItemSize = "물약/생석 쿨 사이즈",
         ShowSpells = "스킬 쿨 추적 표시 여부",
         SpellSize = "스킬 쿨 추적 사이즈",
+        ShowHotKey = "단축키 표시 여부",
         MillisecondsThreshold = "남은 쿨을 0.1초 단위로 보여줄 최소 시간",
         SpellList = "생존기 스킬 목록",
         SpellID = "스킬 번호(Spell Id)",

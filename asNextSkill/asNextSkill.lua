@@ -1,10 +1,5 @@
 ﻿local _, ns = ...;
 
----@class asNextSkillFrameTemplate : Frame
----@field icon Texture
----@field border Texture
----@field cooldown Cooldown | CooldownFrameTemplate
----@field keytext FontString
 local configs = {
     size = 40,
     xpoint = -60,
@@ -13,6 +8,11 @@ local configs = {
     fontsize = 14,
 }
 
+---@class asNextSkillFrameTemplate : Frame
+---@field icon Texture
+---@field border Texture
+---@field cooldown Cooldown | CooldownFrameTemplate
+---@field keytext FontString
 local main_frame = CreateFrame("Button", nil, UIParent, "asNextSkillFrameTemplate");
 ns.main_frame = main_frame;
 
@@ -22,7 +22,7 @@ local function get_spellhotkey(spellid)
         return text;
     end
 
-    local slots = C_ActionBar.FindSpellActionButtons(spellid , Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
+    local slots = C_ActionBar.FindSpellActionButtons(C_Spell.GetBaseSpell(spellid) , Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
 
     if slots and #slots > 0 then
         for _, slot in ipairs(slots) do
