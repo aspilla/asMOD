@@ -33,8 +33,6 @@ local configs     = {
     maxtrackspells = 10,
 }
 
-ns.hotkeys        = {};
-ns.hotkeyslots    = {};
 
 
 local main_frame = CreateFrame("Frame", nil, UIParent);
@@ -67,34 +65,6 @@ local function set_cooldownframe(cooldown, durationobject, enable)
     end
 end
 
-local function get_spellhotkey(spellid)
-    if not spellid then
-        return;
-    end
-    local text = ns.hotkeys[spellid];
-    if text then
-        return text;
-    end
-
-    local slots = C_ActionBar.FindSpellActionButtons(C_Spell.GetBaseSpell(spellid),
-        Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
-    if slots and #slots > 0 then
-        for _, slot in ipairs(slots) do
-            local scanslot = slot
-            if (slot > 72 and slot <= 132) or (slot > 12 and slot <= 24) then
-                scanslot = (slot - 1) % 12 + 1;
-            end
-
-            text = ns.hotkeyslots[scanslot];
-            if text then
-                ns.hotkeys[spellid] = text;
-                return text;
-            end
-        end
-    end
-
-    return nil;
-end
 
 local function update_spellbutton(frame, spellid, charged)
     local or_spellid, _, _, icon = ns.get_spellinfo(spellid);
@@ -123,7 +93,7 @@ local function update_spellbutton(frame, spellid, charged)
     frame.count:SetText(count);
 
     if ns.options.ShowHotKey then
-        local keytext = get_spellhotkey(or_spellid);
+        local keytext = ns.get_spellhotkey(or_spellid);
         if keytext and keytext ~= "●" then
             frame.hotkey:SetText(keytext);
             frame.hotkey:Show();
@@ -425,92 +395,6 @@ function ns.scan_spells()
     end)
 end
 
-local function check_name(name)
-    name = string.gsub(name, "Num Pad ", "");
-    name = string.gsub(name, "숫자패드 ", "");
-    name = string.gsub(name, "Num Pad", "");
-    name = string.gsub(name, "숫자패드", "");
-
-    name = string.gsub(name, "Middle Mouse", "M3");
-    name = string.gsub(name, "마우스 가운데 버튼", "M3");
-    name = string.gsub(name, "Mouse Button (%d)", "M%1");
-    name = string.gsub(name, "(%d)번 마우스 버튼", "M%1");
-    name = string.gsub(name, "Mouse Wheel Up", "MU");
-    name = string.gsub(name, "마우스 휠 위로", "MU");
-    name = string.gsub(name, "Mouse Wheel Down", "MD");
-    name = string.gsub(name, "마우스 휠 아래로", "MD");
-    name = string.gsub(name, "^s%-", "S");
-    name = string.gsub(name, "^a%-", "A");
-    name = string.gsub(name, "^c%-", "C");
-    name = string.gsub(name, "Delete", "Dt");
-    name = string.gsub(name, "Page Down", "Pd");
-    name = string.gsub(name, "Page Up", "Pu");
-    name = string.gsub(name, "Insert", "In");
-    name = string.gsub(name, "Del", "Dt");
-    name = string.gsub(name, "Home", "Hm");
-    name = string.gsub(name, "Capslock", "Ck");
-    name = string.gsub(name, "Num Lock", "Nk");
-    name = string.gsub(name, "Scroll Lock", "Sk");
-    name = string.gsub(name, "Backspace", "Bs");
-    name = string.gsub(name, "Spacebar", "Sb");
-    name = string.gsub(name, "스페이스 바", "Sb");
-    name = string.gsub(name, "End", "Ed");
-    name = string.gsub(name, "Up Arrow", "^");
-    name = string.gsub(name, "위 화살표", "^");
-    name = string.gsub(name, "Down Arrow", "V");
-    name = string.gsub(name, "아래 화살표", "V");
-    name = string.gsub(name, "Right Arrow", ">");
-    name = string.gsub(name, "오른쪽 화살표", ">");
-    name = string.gsub(name, "Left Arrow", "<");
-    name = string.gsub(name, "왼쪽 화살표", "<");
-
-    return name;
-end
-
-local function scan_keys(name, total)
-    for i = 1, total do
-        local actionbutton = getglobal(name .. i);
-        if not actionbutton then
-            break
-        end
-        local hotkey = getglobal(actionbutton:GetName() .. "HotKey");
-        if not hotkey then
-            break
-        end
-
-        local text = hotkey:GetText();
-        local slot = actionbutton.action;
-
-        if name == "ActionButton" then
-            slot = i;
-        end
-
-        if slot and text then
-            local keytext = check_name(text);
-            if keytext ~= "●" then
-                if ns.hotkeyslots[slot] == nil then
-                    ns.hotkeyslots[slot] = keytext;
-                end
-            end
-        end
-    end
-end
-
-local function check_hotkeys()
-    if not ns.options.ShowHotKey then
-        return;
-    end
-    wipe(ns.hotkeys);
-    wipe(ns.hotkeyslots);
-    scan_keys("ActionButton", 12);
-    scan_keys("MultiBarBottomLeftButton", 12);
-    scan_keys("MultiBarBottomRightButton", 12);
-    scan_keys("MultiBarRightButton", 12);
-    scan_keys("MultiBarLeftButton", 12);
-    scan_keys("MultiBar5Button", 12);
-    scan_keys("MultiBar6Button", 12);
-    scan_keys("MultiBar7Button", 12);
-end
 
 
 local function on_event(self, event)
@@ -531,9 +415,9 @@ local function on_event(self, event)
             end
         end
     elseif event == "UPDATE_BINDINGS" then
-        check_hotkeys();
+        ns.check_hotkeys();
     else
-        check_hotkeys();
+        ns.check_hotkeys();
         ns.scan_spells();
     end
 end
@@ -542,7 +426,7 @@ end
 local function init()
     ns.setup_option();
     create_buttons();
-    C_Timer.After(1, check_hotkeys);
+    ns.check_hotkeys();
     ns.scan_spells();
     C_Timer.NewTicker(0.2, on_update);
 

@@ -3,7 +3,7 @@
 ## Title: |cffff3399as|rCooldownButton
 ## Notes:Defensive spell/healthstone/potion cooldowns.
 ## Notes-koKR:생존기/생석/물약 쿨
-## Version : 261129
+## Version : 261202
 ## SavedVariablesPerCharacter: ACDB_Options, ACDB_Positions_1, ACDB_Positions_2, ACDB_Positions_3, ACDB_Spelllist
 ## IconTexture: Interface\Icons\Inv_10_inscription3_darkmoondeckbox_black.blp
 ## Category: asMOD
@@ -11,4 +11,5 @@ Libs\LibStub\LibStub.lua
 Libs\LibasConfig\LibasConfig.lua
 asCooldownButtonOptions.lua
 asCooldownButton.xml
+asCooldownButtonKey.lua
 asCooldownButton.lua

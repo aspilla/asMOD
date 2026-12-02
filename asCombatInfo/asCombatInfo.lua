@@ -125,12 +125,13 @@ local function get_spellhotkey(spellid)
     if not spellid then
         return;
     end
+    spellid = C_Spell.GetBaseSpell(spellid);
     local text = ns.hotkeys[spellid];
     if text then
         return text;
     end
 
-    local slots = C_ActionBar.FindSpellActionButtons(C_Spell.GetBaseSpell(spellid), Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
+    local slots = C_ActionBar.FindSpellActionButtons(spellid, Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
     if slots and #slots > 0 then
         for _, slot in ipairs(slots) do
             local scanslot = slot
