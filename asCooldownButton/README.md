@@ -24,6 +24,7 @@ Displays cooldowns for trinkets, racial abilities, defensive spells, healthstone
   - Toggle display of skill cooldown tracking (Default: On).
   - Icon size for skill cooldown tracking (Default: 28).
   - The time threshold at which the remaining cooldown begins displaying in 0.1-second increments (Default: 3 seconds).
+  - Display hotkey (Default: On)
 -  `/reload` is required after changing sizes.
 
 - You can register skills for cooldown tracking via `ESC` > `Options` > `AddOns` > `asCooldownButton` > `Defensive Spell List`.
@@ -68,6 +69,7 @@ Displays cooldowns for trinkets, racial abilities, defensive spells, healthstone
   - 스킬 쿨 추적 표시 여부 (기본 On)
   - 스킬 쿨 추적 사이즈 (기본 28)
   - 남은 쿨을 0.1초 단위로 보여줄 최소 시간 (기본 3초)
+  - 단축키 표시 여부 (기본 On)
 
 - 크기 변경후 `/reload` 필요
 - `ESC` > `설정` > `애드온` > `asCooldownButton` > `생존기 스킬 목록` 에서 쿨 추적할 스킬 등록 가능
