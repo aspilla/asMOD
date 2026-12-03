@@ -1,7 +1,13 @@
-local _, ns = ...;
+local _, ns       = ...;
 
-local hotkeys        = {};
+local hotkeys     = {};
 local hotkeyslots = {};
+local itemslots   = {};
+local itemhotkeys = {};
+
+local function getglobal(var)
+    return _G[var];
+end
 
 function ns.get_spellhotkey(spellid)
     if not spellid then
@@ -30,9 +36,42 @@ function ns.get_spellhotkey(spellid)
             end
         end
     end
-
-    return nil;
+    hotkeys[spellid] = "";
+    return "";
 end
+
+function ns.get_itemhotkey(itemid)
+    if not itemid then
+        return;
+    end
+
+    local text = itemhotkeys[itemid];
+    if text then
+        return text;
+    end
+
+    local slot = itemslots[itemid];
+
+    if slot == nil then
+        local name = C_Item.GetItemInfo(itemid);
+        if name then
+            slot = itemslots[name]
+        end
+    end
+    if slot then
+        if (slot > 72 and slot <= 132) or (slot > 12 and slot <= 24) then
+            slot = (slot - 1) % 12 + 1;
+        end
+        text = hotkeyslots[slot];
+        if text then
+            itemhotkeys[itemid] = text;
+            return text;
+        end
+    end
+    itemhotkeys[itemid] = "";
+    return "";
+end
+
 local function check_name(name)
     name = string.gsub(name, "Num Pad ", "");
     name = string.gsub(name, "숫자패드 ", "");
@@ -104,12 +143,30 @@ local function scan_keys(name, total)
     end
 end
 
+local function scanitems()
+    for slot = 1, 180 do
+        local actiontype, id, subType = GetActionInfo(slot);
+
+        if id and actiontype and actiontype == "item" then
+            local name = C_Item.GetItemInfo(id);
+            if itemslots[id] == nil then
+                itemslots[id] = slot;
+            end
+            if name and itemslots[name] == nil then
+                itemslots[name] = slot;
+            end
+        end
+    end
+end
+
 function ns.check_hotkeys()
     if not ns.options.ShowHotKey then
         return;
     end
     wipe(hotkeys);
     wipe(hotkeyslots);
+    wipe(itemslots);
+    wipe(itemhotkeys);
     scan_keys("ActionButton", 12);
     scan_keys("MultiBarBottomLeftButton", 12);
     scan_keys("MultiBarBottomRightButton", 12);
@@ -118,4 +175,5 @@ function ns.check_hotkeys()
     scan_keys("MultiBar5Button", 12);
     scan_keys("MultiBar6Button", 12);
     scan_keys("MultiBar7Button", 12);
+    scanitems();
 end

@@ -125,7 +125,6 @@ local function get_spellhotkey(spellid)
     if not spellid then
         return;
     end
-    spellid = C_Spell.GetBaseSpell(spellid);
     local text = ns.hotkeys[spellid];
     if text then
         return text;
@@ -146,8 +145,8 @@ local function get_spellhotkey(spellid)
             end
         end
     end
-
-    return nil;
+    ns.hotkeys[spellid] = "";
+    return "";
 end
 
 local function update_buttons(viewer, forced)
@@ -316,7 +315,7 @@ local function update_buttons(viewer, forced)
         end
 
         if ns.options.ShowHotKey and not isbuff then
-            local spellid = button:GetSpellID();
+            local spellid = button:GetBaseSpellID();
 
             if spellid and not issecretvalue(spellid) or button.asspellid then
                 if not issecretvalue(spellid) then
@@ -332,7 +331,7 @@ local function update_buttons(viewer, forced)
                     button.hotkey:SetTextColor(1, 1, 1, 1);
                 end
 
-                if keytext and keytext ~= "●" then
+                if keytext and keytext ~= "●" and keytext ~= "" then
                     button.hotkey:SetText(keytext);
                     button.hotkey:Show();
                 else
@@ -599,6 +598,19 @@ local function set_viewersalpha(alpha)
     end
 end
 
+local dtimer = nil;
+local function delayedupdate()
+    local function cp()
+        dtimer = nil;
+        check_hotkeys();
+        ns.refreshall();
+    end
+    if dtimer then
+        dtimer:Cancel();
+    end
+
+    dtimer = C_Timer.NewTimer(0.5, cp);
+end
 
 local bfirst = true;
 local function on_event(self, event, arg)
@@ -619,8 +631,8 @@ local function on_event(self, event, arg)
         if ns.options.CombatAlphaChange then
             set_viewersalpha(configs.normalalpha);
         end
-    elseif event == "UPDATE_BINDINGS" then
-        check_hotkeys();
+    elseif event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then
+        delayedupdate();
     else
         C_Timer.After(0.5, init);
 
@@ -642,6 +654,7 @@ main_frame:RegisterEvent("TRAIT_CONFIG_UPDATED");
 main_frame:RegisterEvent("TRAIT_CONFIG_LIST_UPDATED");
 main_frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
 main_frame:RegisterEvent("UPDATE_BINDINGS");
+main_frame:RegisterEvent("ACTIONBAR_SLOT_CHANGED");
 main_frame:RegisterEvent("COOLDOWN_VIEWER_DATA_LOADED");
 
 main_frame:SetScript("OnEvent", on_event);

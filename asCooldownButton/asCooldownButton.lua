@@ -94,7 +94,7 @@ local function update_spellbutton(frame, spellid, charged)
 
     if ns.options.ShowHotKey then
         local keytext = ns.get_spellhotkey(or_spellid);
-        if keytext and keytext ~= "●" then
+        if keytext and keytext ~= "●" and keytext ~= "" then
             frame.hotkey:SetText(keytext);
             frame.hotkey:Show();
         else
@@ -150,6 +150,15 @@ local function update_itembutton(frame, itemid, istrinket, ishealthstone)
         frame.count:Show();
     else
         frame.count:Hide();
+    end
+    if ns.options.ShowHotKey then
+        local keytext = ns.get_itemhotkey(itemid);
+        if keytext and keytext ~= "●" and keytext ~= "" then
+            frame.hotkey:SetText(keytext);
+            frame.hotkey:Show();
+        else
+            frame.hotkey:Hide();
+        end
     end
     frame.itemid = itemid;
     frame.spellid = nil;
@@ -251,7 +260,7 @@ local function create_button(size)
     frame.count:SetPoint("CENTER", frame, "BOTTOM", 0, 0);
     frame.count:Show();
 
-    frame.hotkey:SetFont(STANDARD_TEXT_FONT, fontsize - 3, "OUTLINE");
+    frame.hotkey:SetFont(STANDARD_TEXT_FONT, math.max(fontsize - 3, 6), "OUTLINE");
     frame.hotkey:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -1, -1);
     frame.hotkey:SetTextColor(1, 1, 1, 1);
 
@@ -395,6 +404,26 @@ function ns.scan_spells()
     end)
 end
 
+local timer = {};
+local asenums = {
+    HOTKEY = 1,
+    HOTKEYSPELL = 2,
+}
+local function delayedupdate(idx)
+
+    local function cp()
+        timer[idx] = nil;
+        ns.check_hotkeys();
+        if idx == asenums.HOTKEYSPELL then
+            ns.scan_spells();
+        end
+    end
+    if timer[idx] then
+        timer[idx]:Cancel();
+    end
+
+    timer[idx] = C_Timer.NewTimer(0.5, cp);
+end
 
 
 local function on_event(self, event)
@@ -414,11 +443,10 @@ local function on_event(self, event)
                 main_frame:SetAlpha(configs.normalalpha);
             end
         end
-    elseif event == "UPDATE_BINDINGS" then
-        ns.check_hotkeys();
+    elseif event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then
+        delayedupdate(asenums.HOTKEY);
     else
-        ns.check_hotkeys();
-        ns.scan_spells();
+        delayedupdate(asenums.HOTKEYSPELL);
     end
 end
 
@@ -448,6 +476,7 @@ main_frame:RegisterEvent("PLAYER_REGEN_DISABLED");
 main_frame:RegisterEvent("PLAYER_REGEN_ENABLED");
 main_frame:RegisterEvent("PLAYER_ENTERING_WORLD");
 main_frame:RegisterEvent("UPDATE_BINDINGS");
+main_frame:RegisterEvent("ACTIONBAR_SLOT_CHANGED");
 main_frame:RegisterUnitEvent("UNIT_PET", "player");
 
 main_frame:SetScript("OnEvent", on_event);

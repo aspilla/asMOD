@@ -2,80 +2,109 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261203 Update
+
+### asCooldownButton
+
+- 스킬 단축키 표시
+
+### asCombatInfo, asNextSkill
+
+- 단축키 변경시 반영이 안되는 문제 개선
+
+### asMOD
+
+- 12.1.7 반영
+
 ## 261129 Update
+
 - 12.1.7 지원
 
 ## 261125 Update
 
 ### asCooldownPulse
+
 - 오류 수정
 
 ## 261124 Update
 
 ### asCooldownButton (신규 애드온)
+
 - asCooldownPulse에서 장신구/생존기/물약 버튼 분리
 
 ### asCooldownPulse (신규 기능)
+
 - asCooldownButton으로 장신구/생존기/물약 버튼 분리
 - **전문화별 블랙리스트 관리**: 전문화(Spec)별로 스킬/아이템 블랙리스트를 개별 관리할 수 있습니다. 체크를 해제하면 알림에서 제외되며, `블랙리스트 사용` 옵션 활성화 시 최소 쿨다운 시간 설정이 무시되고 블랙리스트 외 스킬만 알림이 표시됩니다.
-![asCooldownPulse](https://media.forgecdn.net/attachments/2267/597/ascooldownblacklist-jpg.jpg)
+  ![asCooldownPulse](https://media.forgecdn.net/attachments/2267/597/ascooldownblacklist-jpg.jpg)
 
 ### asMOD
-- 12.1.7 지원
 
+- 12.1.7 지원
 
 ## 261120 Update
 
 ### asCastBar, asDBMCastingAlert, asTargetCastBar, asUnitFrame, asReady
+
 - 오류 수정 : 시전바가 중앙에 배치 안되는 문제 수정
 
 ### asReady, asDBMCastingAlert
-- 위치 이동으로 설정/위치설정이 초기화 됩니다.
 
+- 위치 이동으로 설정/위치설정이 초기화 됩니다.
 
 ## 261119 Update
 
 ### asCastBar, asDBMCastingAlert, asTargetCastBar, asUnitFrame
-- 오류 수정 : 시전바가 중앙에 배치 안되는 문제 수정
 
+- 오류 수정 : 시전바가 중앙에 배치 안되는 문제 수정
 
 ## 261110 Update
 
 ### asCastingAlert
+
 - 오류 수정 : `소멸 쿨` 표시 끌 경우 오류 문제 수정
 
 ### asInterruptHelper
+
 - 코드 개선
 
 ## 261109 Update
 
 ### asCastingAlert (신규 기능)
+
 ![asCastingAlert](https://media.forgecdn.net/attachments/2172/855/ascastingalert-jpg.jpg)
+
 - `소멸`등 회피기 남은 쿨은 우측에 표시.
 - 법사(`투명화`, `상급 투명화`), 사냥꾼 (`죽은척 하기`), 도적 (`소멸`), 나엘 (`그숨`), 전사 (`주문 반사`, 마법 여부는 판단 못함)
 
 ### asCastingAlert, asInteruptHelper
+
 - 오류 수정 : 쿨 다운 음영이 반대로 된 부분 개선
 
 ### asMOD
+
 - 12.1.7 지원
 
 ## 261104 Update
 
 ### asCooldownPulse
+
 - 오류 수정 : 쿨 알림 버튼이 `asconfig`로 이동 안되는 문제 수정
 
 ## 261031 Update
 
 ### asReady
+
 - 오류 수정: 케스팅바 아이콘이 가끔 검게 나오는 이슈 해결
 
 ## 261030 Update
 
 ### asCooldownPulse (신규 옵션)
+
 - `알림시 크기 애니메이션` (기본 On)
 
 ### asUnitFrame (신규 옵션)
+
 - `어그로 상태 표시` (기본 On)
 - `몹 타입 표시` (기본 Off)
 - `몹 정예 표시/파티 리더 표시` (기본 On)
@@ -83,58 +112,68 @@ https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 - `전투/휴식 여부 표시` (기본 On)
 
 ### asCastBar, asTargetCastBar, asDBMCastingAlert, asUnitFrame
+
 - 오류 수정: 케스팅바 아이콘이 가끔 검게 나오는 이슈 해결
 
 ## 261026 Update
 
 ### asPremadeGroupsFilter
+
 - 메모리 사용률이 증가하는 이슈 개선
 
 ## 261025 Update
 
 ### asNamePlates
+
 - `Nameplate TopInset` 설정 (이름표 상단 여백) 기본 설정을 와우 기본 설정으로 변경.
 - 개발자 의견 : 침공등의 상단 정보가 나올때 `4`로 설정할 경우 이름표가 숨을 수 있어 기본 설정은 와우 기본 여백으로 설정.
 
 ## 261024 Update
 
 ### asUnitFrame
+
 - 초상화 스턴기가 10초 이하의 짧은 쿨부터 보이게 수정
 
 ## 261023 Update
 
 ### asCastBar, asDBMCastingAlert, asReady, asTargetCastBar, asUnitFrame
+
 - 케스팅바 아이콘 모양이 바와 통일성이 되도록 수정
 
 ## 261020 Update
 
 ### asReady (신규 애드온)
+
 - 파티원 차단 내용 확인용으로 기능 변경하여 한밤 지원
 
 ## 261019 Update
 
 ### asCombatInfo
+
 - Bugfix : 1 Level 플레이 오류 개선
 
 ### asStanceAlert
+
 - Bugfix : 드루이드 플레이시 오류 개선
 
 ## 261018 Update
 
 ### asStanceAlert (신규 애드온)
+
 - 은신/태세/폼을 알림
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/x9i9i5ReSS8?si=Z7ZflciuIUbOPmhs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 #### 글씨 형식 (기본)
+
 ![asStanceAlert](https://media.forgecdn.net/attachments/2070/505/asstancealert-jpg.jpg);
 
-
 #### 버튼 형식 (설정 필요)
+
 ![asStanceAlert](https://media.forgecdn.net/attachments/2070/506/asstancealert2-jpg.jpg);
 
-
 #### 기능
+
 - **드루이드** : 현 특성 폼이 아닌 경우 알림
 - **도적** : `은신`시 알림
 - **전사** : 현 특성 태세가 아닌 경우 알림
@@ -144,79 +183,96 @@ https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 ## 261017 Update
 
 ### asNamePlates (신규 기능)
+
 - 이름표 상단 여백 : `0.04`을 기본으로 설정 (와우 기본 설정은 `0.08`, `4`로 설정하면 `0.04`, 만렙이 아닐 경우 `5`로 설정 추천)
-	- **참고:** 애드온 삭제시 다음 명령어로 초기화 필요 `/run SetCVar("nameplateTopInset", "0.08")`
+  - **참고:** 애드온 삭제시 다음 명령어로 초기화 필요 `/run SetCVar("nameplateTopInset", "0.08")`
 
 ### asGCDBar
+
 - 원래 의도대로 글로벌 남은 시간 기준으로 바가 줄어들도록 표시
 
 ## 261013 update
+
 ### asCastBar, asTargetCastBar, asDBMCastingAlert, asUnitFrame
+
 - 바가 부드럽게 변경 되도록 개선
 - 채널 시전바 색상이 기본과 유사한 방식으로 표시 되도록 변경
 - 옵션 변경시 설정 창을 닫으면 Reload 하도록 변경
 
 ## 261012 update
+
 ### asCompactRaidBuff
+
 - 오류 수정: 힐러 HOT 이 표시 안되는 이슈 개선
 
 ## 261011 update
+
 - 12.1.5 Toc 및 API 지원
 
 ## 261005 Update
 
 ### asUnitFrame (신규 기능)
+
 - 초상화창에 대상/주시의 스턴 디버프 1개 표시
-- 12.1.5 지원 
+- 12.1.5 지원
 
 ## 261003 Update
 
 ### asCooldownPulse
-- 쿨완료 안내된 스킬은 쿨이 짧은 경우에도 알림을 하도록 수정
 
+- 쿨완료 안내된 스킬은 쿨이 짧은 경우에도 알림을 하도록 수정
 
 ## 260929 Update
 
 ### asPowerInfusion (신규 애드온)
+
 마력 주입 표시
-- 참고: 사제 자신이 시전한 `마력 주입` 도 표시 됨 
+
+- 참고: 사제 자신이 시전한 `마력 주입` 도 표시 됨
 
 ![asPowerInfusion](https://media.forgecdn.net/attachments/1987/81/aspowerinfusion-jpg.jpg)
 
 ### asPetAlert (신규 기능)
+
 - 전투중 소환수가 공격하고 있지 않으면, 소환수 수동적 Icon을 화면 중앙에 표시
   - (참고 : '소환수 수동적` 기술을 소환수 바에 추가 해야 동작)
- 
+
 <iframe width="560" height="315" src="https://www.youtube.com/embed/uwxPIyvxujI?si=EG3pWy8DTC7gTxz6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### asBattleRes
-- 오류 수정 : 마우스 클릭이 되는 이슈 개선
 
+- 오류 수정 : 마우스 클릭이 되는 이슈 개선
 
 ## 260928 Update
 
 ### asCombatInfo
+
 - Bugfix: 정렬 옵션을 켰을때 버프바가 순서가 변경되는 문제 수정
 
 ### asNextSkill
+
 - Bugfix
 
 ### asFireStarter
--  `asFireStarter` 모음집에 포함
+
+- `asFireStarter` 모음집에 포함
 
 ## 260927 update
 
 ### asCombatInfo
+
 - Bugfix : 가끔 버튼 순서가 변경되는 이슈 개선
 
 ## 260926 update
 
 ### asSpellRemain (신규 애드온)
+
 스킬 쿨 남은시간 추적
 
 ![asSpellRemain](https://media.forgecdn.net/attachments/1974/898/asspellremain-jpg.jpg)
 
 #### 기능
+
 - 원하는 스킬 1가지 쿨일 경우 쿨 남은시간을 추적
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/u-HoGuD8Cdw?si=Z5s8PJ8PvEbcUdfm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -225,25 +281,28 @@ https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
 ![asSpellRemain](https://media.forgecdn.net/attachments/1974/899/asspellremain2-jpg.jpg)
 
-
 ## 260923 update
 
 ### asPowerBar
+
 - 방어 전사 변경 : 고통 감내 중첩 및 지속시간
 - 개발자 의견 : 방어전사 고감 중첩 확인이 어려워 지원하는것이 좋다고 판단됨
-![asPowerBar](https://media.forgecdn.net/attachments/1967/345/iiei-2026-09-22-222428-png.png)
+  ![asPowerBar](https://media.forgecdn.net/attachments/1967/345/iiei-2026-09-22-222428-png.png)
 
 ## 260920 update
 
 ### asInformation
+
 - 퍼센트 수치가 잘 보이도록 바와 글자의 색상 조정
 
 ## 260915 update
 
 ### asPremadeGroupsFilter
+
 - 신규 기능 : 파티모집창 직업 필터에 전문화 아이콘, 직업 색상바 추가.
 
 ![asPremadeGroupsFilter_app](https://media.forgecdn.net/attachments/1948/871/aspremadegroupfilter-jpg.jpg)
+
 - 지원자의 전문화 아이콘을 표시.
 - 지원자의 직업을 나타내는 작은 색상 바를 표시.
 - 선택적으로 탱커에 대한 전문화 아이콘/직업 색상바 표시 (옵션, 기본값: false).
@@ -252,25 +311,32 @@ https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 ## 260913 update
 
 ### asDebuffFilter
+
 - 위치 이동시 디버프 표시 방향이 중앙 중심 되는 부분 개선
 - Private Aura 는 중복 표시로 기본 Off 로 변경
 
 ### asBuffFilter
+
 - 위치 이동시 버프 표시 방향이 중앙 중심 되는 부분 개선
 
 ## 260912 update
 
 ### asDotFilter
+
 - 아군 플레이어를 주시 잡았을때만 디버프를 모두 표시
 
 ### asDBMTimer
+
 - 큰 아이콘 표시 설정을 기본 Off 로 변경
+
 1.  **큰 아이콘 표시**: 크기 조정 가능 (기본 Off)
 
 ### asUnitFrame
+
 - 버그 수정
 
 ### asMOD
+
 - 편집모드 Layout 수정, 공격대 알림 위치 및 기본 UI 보스 프레임 위치 변경
 - 공격대 알림 위치가 보스 프레임과 겹치는 문제가 있고, 버튼도 중복 정보라 위치를 일부 조정하였습니다.
 - `/asmod` 명령어로 적용해 주셔야 합니다.
@@ -278,50 +344,59 @@ https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 ## 260911 update
 
 ### asUnitFrame
+
 - 성능 개선
 
 ### asPowerBar
+
 - 암사 정분 쿨 삭제 (정분을 1중첩으로 사용하고 있고 발동도 있어서 삭제)
 
 ### asFixUnitFrame
+
 - 직업 색상을 플레이어인 경우만 표시
 
 ## 260907 update
 
 ### asCastBar
+
 - Option 추가 및 변경, 매프레임마다 변경 옵션은 저사양 PC 에서 끈길 수 있어 옵션 추가
 - 매 프레임마다 바를 변경, CPU 점유율 증가 (기본 Off, 고성능 PC에서 권장)
 - 초당 업데이트 횟수 (기본 20, 매 프레임마다 바를 변경 옵션을 꺼야 동작)
 
 ### asPowerBar
+
 - [악흑] 임프 카운트에서 악마핵 중첩 표시
 - 제작자 의견, 악마의 핵 중첩 판단이 중요하다고 생각 되어, 임프 카운트에서 악마의 핵 중첩으로 변경
-
 
 ## 260906 update
 
 ### asCastBar
+
 - Option 추가 및 변경, 매프레임마다 변경 옵션은 저사양 PC 에서 끈길 수 있어 옵션 추가
 - 매 프레임마다 바를 변경, CPU 점유율 증가 (기본 Off, 고성능 PC에서 권장)
 - 초당 업데이트 횟수 (기본 30, 매 프레임마다 바를 변경 옵션을 꺼야 동작)
 
 ### asFixChat
+
 - Taint 오류 가능성 개선
 - URL 변경은 귓속말에서는 동작 안함
 
 ## 260905 update
 
 ### asCooldownPulse
+
 - 스킬 쿨 알림시 음성 알림 기능 기본 off 로 변경
 - 음성 알림을 원치 않는 사람이 좀 많은거 같습니다. 기본 Off 로 변경하고 원하는 사람은 `스킬 쿨다운시 알림음 재생` 옵션을 켜야 함
 
 ## 260904 update
 
 ### asCastBar
+
 - 바가 부드럽게 표현되도록 수정 (옵션 추가)
 - 부드러운 바, CPU 점유율 증가 (기본 On)
 
 ### asCooldownPulse
+
 - 스킬 쿨 알림시 음성 알림 기능 추가 (설명서 확인)
 - **음성 알림** 스킬 명 아이템 명을 TTS 음성으로 알림, 애드온 폴더내 `SpellSound` 폴더에 `스킬명.mp3` 파일 추가하고 `TTS 로 스킬 쿨 음성 알림` 옵션을 끄면 특정 스킬만 원하는 사운드로 알림 가능
 

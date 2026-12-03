@@ -40,8 +40,8 @@ local function get_spellhotkey(spellid)
             end
         end
     end
-
-    return nil;
+    ns.hotkeys[spellid] = "";
+    return "";
 end
 
 
@@ -73,7 +73,7 @@ local function on_update()
             end
 
             local keytext = get_spellhotkey(nextspellid);
-            if ns.options.ShowHotKey and keytext and keytext ~= "●" then
+            if ns.options.ShowHotKey and keytext and keytext ~= "●" and keytext ~= "" then
                 main_frame.keytext:SetText(keytext)
                 main_frame.keytext:Show();
             else
@@ -86,9 +86,22 @@ local function on_update()
     end
 end
 
-local function on_event(self, event)
-    if event == "UPDATE_BINDINGS" then
+local timer = nil;
+local function delayedupdate()
+
+    local function cp()
+        timer = nil;
         ns.check_hotkeys();
+    end
+    if timer then
+        timer:Cancel();
+    end
+
+    timer = C_Timer.NewTimer(0.5, cp);
+end
+local function on_event(self, event)
+    if event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then
+        delayedupdate();
     else
         wipe(ns.hotkeys);
     end
@@ -112,6 +125,7 @@ local function init()
     main_frame:RegisterEvent("TRAIT_CONFIG_LIST_UPDATED");
     main_frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
     main_frame:RegisterEvent("UPDATE_BINDINGS");
+    main_frame:RegisterEvent("ACTIONBAR_SLOT_CHANGED");
 
     main_frame:SetScript("OnEvent", on_event);
     C_Timer.NewTicker(0.2, on_update);
