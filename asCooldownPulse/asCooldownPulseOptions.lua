@@ -151,7 +151,7 @@ local function SetupBlacklistPanel(panel)
             infoBtn:SetPoint("TOPLEFT", icon, "TOPLEFT");
             infoBtn:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT");
 
-            ---@diagnostic disable: undefined-field
+
             infoBtn:SetScript("OnEnter", function()
                 if row.data then
                     GameTooltip:SetOwner(row, "ANCHOR_TOPLEFT");
@@ -166,11 +166,10 @@ local function SetupBlacklistPanel(panel)
             infoBtn:SetScript("OnLeave", function()
                 GameTooltip:Hide();
             end);
-            ---@diagnostic enable: undefined-field
 
             cb:SetFrameLevel(infoBtn:GetFrameLevel() + 2);
 
-            ---@diagnostic disable: undefined-field
+
             cb:SetScript("OnClick", function(self)
                 local checked = self:GetChecked();
                 local data = row.data;
@@ -186,7 +185,7 @@ local function SetupBlacklistPanel(panel)
                     ns.refresh_alerts();
                 end
             end);
-            ---@diagnostic enable: undefined-field
+
 
             rowPool[idx] = row;
         end
@@ -434,6 +433,5 @@ function ns.setup_option()
                 DEFAULT_CHAT_FRAME:AddMessage("asMOD Options are changed. UI reload is required, using `/reload`.");
             end
         end
-
     end);
 end

@@ -60,10 +60,8 @@ local function on_update()
 
 
     for _, nameplate in pairs(C_NamePlate.GetNamePlates()) do
-        ---@diagnostic disable: undefined-field
         if nameplate and nameplate.unitToken then
             local unit = nameplate.unitToken;
-            ---@diagnostic enable: undefined-field
 
             if unit and UnitExists(unit) and UnitClassification(unit) ~= "minus" and UnitThreatSituation("player", unit) then
                 local bchannel = false;
@@ -279,7 +277,7 @@ local function setup_castbar()
     castbar.time:SetFont(configs.font, configs.timesize);
     castbar.time:SetPoint("TOPRIGHT", castbar.bar, "TOPRIGHT", -3, -1);
 
-    ---@diagnostic disable: undefined-field
+
     if not castbar:GetScript("OnEnter") then
         castbar:SetScript("OnEnter", function(self)
             if self.castspellid then
@@ -291,7 +289,7 @@ local function setup_castbar()
             GameTooltip:Hide();
         end)
     end
-    ---@diagnostic enable: undefined-field
+
 
     castbar:EnableMouse(false);
     castbar:SetMouseMotionEnabled(true);
@@ -305,7 +303,7 @@ local function setup_castbar()
     castbar.button:SetAlpha(1);
     castbar.button:EnableMouse(false);
     castbar.button.icon:SetTexCoord(.08, .92, .16, .84);
-    castbar.button.bg = castbar.button:CreateTexture(nil, "BACKGROUND",nil , -7)
+    castbar.button.bg = castbar.button:CreateTexture(nil, "BACKGROUND", nil, -7)
     castbar.button.bg:SetPoint("TOPLEFT", castbar.button, "TOPLEFT", -1, 1)
     castbar.button.bg:SetPoint("BOTTOMRIGHT", castbar.button, "BOTTOMRIGHT", 1, -1)
     castbar.button.bg:SetColorTexture(0, 0, 0, 1);
