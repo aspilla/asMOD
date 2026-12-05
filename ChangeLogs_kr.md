@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261205 Update
+
+### asCooldownButton, asNextSkill, asCombatInfo
+- 코드 최적화
+
 ## 261203 Update
 
 ### asCooldownButton

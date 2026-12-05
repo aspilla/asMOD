@@ -238,15 +238,14 @@ local function create_button(size)
         frame.cooldown:SetCountdownMillisecondsThreshold(ns.options.MillisecondsThreshold);
     end
 
-    ---@diagnostic disable: undefined-field
     for _, r in next, { frame.cooldown:GetRegions() } do
         if r:GetObjectType() == "FontString" then
+            ---@cast r FontString
             r:SetFont(STANDARD_TEXT_FONT, fontsize, "OUTLINE");
             r:SetDrawLayer("OVERLAY");
             break
         end
     end
-    ---@diagnostic enable: undefined-field
 
     frame.icon:SetTexCoord(.08, .92, .08, .92);
     frame.icon_desaturated:SetTexCoord(.08, .92, .08, .92);
@@ -270,7 +269,7 @@ local function create_button(size)
     frame:SetHeight(size * 0.9);
     frame:Hide();
 
-    ---@diagnostic disable: undefined-field
+
     if not frame:GetScript("OnEnter") then
         frame:SetScript("OnEnter", function(self)
             if self.spellid then
@@ -285,7 +284,7 @@ local function create_button(size)
             GameTooltip:Hide();
         end)
     end
-    ---@diagnostic enable: undefined-field
+
 
     frame:EnableMouse(false);
     frame:SetMouseMotionEnabled(true);
@@ -404,27 +403,30 @@ function ns.scan_spells()
     end)
 end
 
-local timer = {};
 local asenums = {
     HOTKEY = 1,
     HOTKEYSPELL = 2,
 }
-local function delayedupdate(idx)
 
-    local function cp()
-        timer[idx] = nil;
-        ns.check_hotkeys();
-        if idx == asenums.HOTKEYSPELL then
-            ns.scan_spells();
+local delayedupdate;
+do
+    local timer = {};
+
+    delayedupdate = function(idx)
+        local function cp()
+            timer[idx] = nil;
+            ns.check_hotkeys();
+            if idx == asenums.HOTKEYSPELL then
+                ns.scan_spells();
+            end
         end
-    end
-    if timer[idx] then
-        timer[idx]:Cancel();
-    end
+        if timer[idx] then
+            timer[idx]:Cancel();
+        end
 
-    timer[idx] = C_Timer.NewTimer(0.5, cp);
+        timer[idx] = C_Timer.NewTimer(0.5, cp);
+    end
 end
-
 
 local function on_event(self, event)
     if event == "PLAYER_REGEN_DISABLED" then

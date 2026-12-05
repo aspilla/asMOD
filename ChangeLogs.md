@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261205 Update
+
+### asCooldownButton, asNextSkill, asCombatInfo
+- Code optimization
+
 ## 261203 Update
 
 ### asCooldownButton

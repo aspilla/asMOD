@@ -84,6 +84,7 @@ local function update_bars(viewer)
                 if button.Applications then
                     local r = button.Applications;
                     if r:GetObjectType() == "FontString" then
+                        ---@cast r FontString
                         r:SetFont(configs.font, height / 2 + 3, "OUTLINE");
                         r:SetTextColor(0, 1, 0);
                     end
@@ -207,6 +208,7 @@ local function update_buttons(viewer, forced)
             if button.ChargeCount then
                 for _, r in next, { button.ChargeCount:GetRegions() } do
                     if r:GetObjectType() == "FontString" then
+                        ---@cast r FontString
                         r:SetFont(configs.font, width * 0.4, "OUTLINE");
                         r:ClearAllPoints();
                         r:SetPoint("CENTER", button, "BOTTOM", 0, 1);
@@ -226,6 +228,7 @@ local function update_buttons(viewer, forced)
             if button.Applications then
                 for _, r in next, { button.Applications:GetRegions() } do
                     if r:GetObjectType() == "FontString" then
+                        ---@cast r FontString
                         r:SetFont(configs.font, width * 0.4, "OUTLINE");
                         r:ClearAllPoints();
                         r:SetPoint("CENTER", button, "BOTTOM", 0, 1);
@@ -270,6 +273,7 @@ local function update_buttons(viewer, forced)
                 end
                 for _, r in next, { button.Cooldown:GetRegions() } do
                     if r:GetObjectType() == "FontString" then
+                        ---@cast r FontString
                         r:SetFont(configs.font, width * 0.4, "OUTLINE");
                         r:ClearAllPoints();
                         if isbuff then
@@ -510,42 +514,73 @@ local function check_hotkeys()
 end
 
 local function on_update()
-    ns.nextspellid = C_AssistedCombat.GetNextCastSpell(true);
+    local nextspellid = C_AssistedCombat.GetNextCastSpell(true);
+    if nextspellid then
+        nextspellid = C_Spell.GetBaseSpell(nextspellid);
+    end
+    ns.nextspellid = nextspellid;
 end
 
-local checkfirst = true;
-local timer = nil;
-local function init()
-    if ns.options.ShowHotKey then
-        if checkfirst then
-            check_hotkeys();
-            checkfirst = false;
-        end
-        wipe(ns.hotkeys);
-    end
 
-    if ns.options.AlertAssitedSpell and timer == nil then
-        timer = C_Timer.NewTicker(0.2, on_update);
-    end
-
-    for _, viewer in ipairs(viewers) do
-        if viewer then
-            update_buttons(viewer, true);
-            if viewer.RefreshData then
-                if viewer.__aci_hooked == nil then
-                    hooksecurefunc(viewer, "RefreshData", function()
-                        add_todolist(viewer)
-                    end)
-                    viewer.__aci_hooked = true;
-                end
+local init;
+do
+    local checkfirst = true;
+    local timer = nil;
+    init = function()
+        if ns.options.ShowHotKey then
+            if checkfirst then
+                check_hotkeys();
+                checkfirst = false;
             end
+            wipe(ns.hotkeys);
+        end
+
+        if ns.options.AlertAssitedSpell and timer == nil then
+            timer = C_Timer.NewTicker(0.2, on_update);
+        end
+
+        for _, viewer in ipairs(viewers) do
+            if viewer then
+                update_buttons(viewer, true);
+                if viewer.RefreshData then
+                    if viewer.__aci_hooked == nil then
+                        hooksecurefunc(viewer, "RefreshData", function()
+                            add_todolist(viewer)
+                        end)
+                        viewer.__aci_hooked = true;
+                    end
+                end
 
 
-            if viewer == BuffBarCooldownViewer then
-                for child in viewer.itemFramePool:EnumerateActive() do
-                    if child.__aci_hooked == nil then
-                        child.__aci_hooked = true;
-                        if (ns.options.TopAlignedBar or ns.options.BottomAlignedBar) then
+                if viewer == BuffBarCooldownViewer then
+                    for child in viewer.itemFramePool:EnumerateActive() do
+                        if child.__aci_hooked == nil then
+                            child.__aci_hooked = true;
+                            if (ns.options.TopAlignedBar or ns.options.BottomAlignedBar) then
+                                child:HookScript("OnShow", function()
+                                    add_todolist(viewer);
+                                end)
+
+                                child:HookScript("OnHide", function()
+                                    add_todolist(viewer);
+                                end)
+                            elseif ns.options.HideBarName then
+                                child:HookScript("OnShow", function()
+                                    add_todolist(viewer);
+                                end)
+                            else
+                                child:HookScript("OnShow", function()
+                                    if child.bconfiged == nil then
+                                        add_todolist(viewer);
+                                    end
+                                end)
+                            end
+                        end
+                    end
+                elseif viewer == BuffIconCooldownViewer then
+                    for child in viewer.itemFramePool:EnumerateActive() do
+                        if child.__aci_hooked == nil then
+                            child.__aci_hooked = true;
                             child:HookScript("OnShow", function()
                                 add_todolist(viewer);
                             end)
@@ -553,30 +588,7 @@ local function init()
                             child:HookScript("OnHide", function()
                                 add_todolist(viewer);
                             end)
-                        elseif ns.options.HideBarName then
-                            child:HookScript("OnShow", function()
-                                add_todolist(viewer);
-                            end)
-                        else
-                            child:HookScript("OnShow", function()
-                                if child.bconfiged == nil then
-                                    add_todolist(viewer);
-                                end
-                            end)
                         end
-                    end
-                end
-            elseif viewer == BuffIconCooldownViewer then
-                for child in viewer.itemFramePool:EnumerateActive() do
-                    if child.__aci_hooked == nil then
-                        child.__aci_hooked = true;
-                        child:HookScript("OnShow", function()
-                            add_todolist(viewer);
-                        end)
-
-                        child:HookScript("OnHide", function()
-                            add_todolist(viewer);
-                        end)
                     end
                 end
             end
@@ -598,18 +610,22 @@ local function set_viewersalpha(alpha)
     end
 end
 
-local dtimer = nil;
-local function delayedupdate()
+local delayedupdate;
+do
+    local timer = nil;
     local function cp()
-        dtimer = nil;
+        timer = nil;
         check_hotkeys();
         ns.refreshall();
     end
-    if dtimer then
-        dtimer:Cancel();
-    end
 
-    dtimer = C_Timer.NewTimer(0.5, cp);
+    delayedupdate = function()
+        if timer then
+            timer:Cancel();
+        end
+
+        timer = C_Timer.NewTimer(0.5, cp);
+    end
 end
 
 local bfirst = true;

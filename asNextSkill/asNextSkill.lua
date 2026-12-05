@@ -17,14 +17,13 @@ local main_frame = CreateFrame("Button", nil, UIParent, "asNextSkillFrameTemplat
 ns.main_frame = main_frame;
 
 local function get_spellhotkey(spellid)
-
     spellid = C_Spell.GetBaseSpell(spellid);
     local text = ns.hotkeys[spellid];
     if text then
         return text;
     end
 
-    local slots = C_ActionBar.FindSpellActionButtons(spellid , Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
+    local slots = C_ActionBar.FindSpellActionButtons(spellid, Enum.ActionBarSet and Enum.ActionBarSet.Mkb);
 
     if slots and #slots > 0 then
         for _, slot in ipairs(slots) do
@@ -72,13 +71,18 @@ local function on_update()
                 main_frame.cooldown:Hide();
             end
 
-            local keytext = get_spellhotkey(nextspellid);
-            if ns.options.ShowHotKey and keytext and keytext ~= "●" and keytext ~= "" then
-                main_frame.keytext:SetText(keytext)
-                main_frame.keytext:Show();
+            if ns.options.ShowHotKey then
+                local keytext = get_spellhotkey(nextspellid);
+                if keytext and keytext ~= "●" and keytext ~= "" then
+                    main_frame.keytext:SetText(keytext)
+                    main_frame.keytext:Show();
+                else
+                    main_frame.keytext:Hide();
+                end
             else
                 main_frame.keytext:Hide();
             end
+
             main_frame:Show();
         else
             main_frame:Hide();
@@ -86,19 +90,22 @@ local function on_update()
     end
 end
 
-local timer = nil;
-local function delayedupdate()
-
+local delayedupdate;
+do
+    local timer = nil;
     local function cp()
         timer = nil;
         ns.check_hotkeys();
     end
-    if timer then
-        timer:Cancel();
-    end
+    delayedupdate = function()
+        if timer then
+            timer:Cancel();
+        end
 
-    timer = C_Timer.NewTimer(0.5, cp);
+        timer = C_Timer.NewTimer(0.5, cp);
+    end
 end
+
 local function on_event(self, event)
     if event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then
         delayedupdate();
@@ -146,6 +153,7 @@ end
 
 for _, r in next, { main_frame.cooldown:GetRegions() } do
     if r:GetObjectType() == "FontString" then
+        ---@cast r FontString
         r:SetFont(STANDARD_TEXT_FONT, configs.fontsize, "OUTLINE");
         r:ClearAllPoints();
         r:SetPoint("TOP", 0, 5);
