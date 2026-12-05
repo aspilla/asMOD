@@ -104,7 +104,7 @@ local function setup_castbar()
         castbar.ticks[i] = tick;
     end
 
-    ---@diagnostic disable: undefined-field
+
     if not castbar:GetScript("OnEnter") then
         castbar:SetScript("OnEnter", function(self)
             if self.castspellid then
@@ -116,7 +116,7 @@ local function setup_castbar()
             GameTooltip:Hide();
         end)
     end
-    ---@diagnostic enable: undefined-field
+
     castbar:EnableMouse(false);
     castbar:SetMouseMotionEnabled(true);
     castbar.isAlert = false;

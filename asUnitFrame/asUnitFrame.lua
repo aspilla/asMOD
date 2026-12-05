@@ -259,8 +259,13 @@ local function create_pcontainer(parent, unit, filter, anchor, hdir, vdir, heigh
     container:SetFlowLayoutGrowthDirection(hdir, vdir);
 
     container:AddAuraGroup("auras", filter,
-        { maxFrameCount = 1, initializeFrame = create_paurabutton(width, height, fontsize), sortMethod =
-        AuraContainerSortMethod.Expiration, sortDirection = 1 });
+        {
+            maxFrameCount = 1,
+            initializeFrame = create_paurabutton(width, height, fontsize),
+            sortMethod =
+                AuraContainerSortMethod.Expiration,
+            sortDirection = 1
+        });
     container:SetAuraGroupLayout("auras", { elementSpacingX = 0.1 });
     container:SetAuraGroupCandidateFilters("auras", cfilters);
     container:SetAuraProcessingPolicy(CustomAuraContainerAuraProcessingPolicy.ProcessAura);
@@ -742,7 +747,7 @@ local function create_unitframe(frame, unit, x, y, width, height, powerbarwidth,
     frame.castbar.time:SetPoint("RIGHT", frame.castbar.bar, "RIGHT", -3, 0);
     frame.castbar.castspellid = nil;
 
-    ---@diagnostic disable: undefined-field
+
     if not frame.castbar:GetScript("OnEnter") then
         frame.castbar:SetScript("OnEnter", function(self)
             if self.castspellid then
@@ -754,7 +759,7 @@ local function create_unitframe(frame, unit, x, y, width, height, powerbarwidth,
             GameTooltip:Hide();
         end)
     end
-    ---@diagnostic enable: undefined-field
+
     frame.castbar:EnableMouse(false);
     frame.castbar:SetMouseMotionEnabled(true);
     frame.castbar:Hide();
