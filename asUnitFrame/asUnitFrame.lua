@@ -21,7 +21,7 @@ local configs = {
     framelevel = 900,
     notinterruptcolor = CreateColor(0.6, 0.6, 0.6),
     lowhealthcolor = CreateColor(0.2, 0, 0.2),
-    highhealthcolor = CreateColor(0.2, 0,0.5),
+    highhealthcolor = CreateColor(0.2, 0, 0.5),
     buttonwidthrate = 1.2,
 
 };
@@ -208,7 +208,8 @@ local function create_paurabutton(width, height, fontsize)
 
         for _, r in next, { frame.cooldown:GetRegions() } do
             if r:GetObjectType() == "FontString" then
----@diagnostic disable-next-line: undefined-field
+                ---@cast r FontString
+                ---@diagnostic disable-next-line: undefined-field
                 r:SetFont(STANDARD_TEXT_FONT, fontsize, "OUTLINE");
                 r:ClearAllPoints();
                 r:SetPoint("CENTER", 0, 0);
@@ -258,7 +259,8 @@ local function create_pcontainer(parent, unit, filter, anchor, hdir, vdir, heigh
     container:SetFlowLayoutGrowthDirection(hdir, vdir);
 
     container:AddAuraGroup("auras", filter,
-        { maxFrameCount = 1, initializeFrame = create_paurabutton(width, height, fontsize), sortMethod = AuraContainerSortMethod.Expiration, sortDirection = 1 });
+        { maxFrameCount = 1, initializeFrame = create_paurabutton(width, height, fontsize), sortMethod =
+        AuraContainerSortMethod.Expiration, sortDirection = 1 });
     container:SetAuraGroupLayout("auras", { elementSpacingX = 0.1 });
     container:SetAuraGroupCandidateFilters("auras", cfilters);
     container:SetAuraProcessingPolicy(CustomAuraContainerAuraProcessingPolicy.ProcessAura);
@@ -299,6 +301,7 @@ local function create_totemframes(parent, bright, fontsize, width, count)
         end
         for _, r in next, { frame.cooldown:GetRegions() } do
             if r:GetObjectType() == "FontString" then
+                ---@cast r FontString
                 r:SetFont(STANDARD_TEXT_FONT, fontsize, "OUTLINE");
                 r:ClearAllPoints();
                 r:SetPoint("BOTTOM", 0, -5);
@@ -326,7 +329,7 @@ local function create_totemframes(parent, bright, fontsize, width, count)
             button:SetScript("OnEnter", function(self)
                 if self.totemslot then
                     GameTooltip_SetDefaultAnchor(GameTooltip, self);
----@diagnostic disable-next-line: undefined-field
+                    ---@diagnostic disable-next-line: undefined-field
                     GameTooltip:SetTotem(self.totemslot)
                 end
             end)
@@ -677,7 +680,7 @@ local function create_unitframe(frame, unit, x, y, width, height, powerbarwidth,
         frame:SetScript("OnEnter", function(self)
             if self.unit then
                 GameTooltip_SetDefaultAnchor(GameTooltip, self);
----@diagnostic disable-next-line: undefined-field
+                ---@diagnostic disable-next-line: undefined-field
                 GameTooltip:SetUnit(self.unit);
             end
         end)

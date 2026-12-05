@@ -186,6 +186,7 @@ local function OnInit()
 
     for _, r in next, { main_button.cooldown:GetRegions() } do
         if r:GetObjectType() == "FontString" then
+            ---@cast r FontString
             r:SetFont(STANDARD_TEXT_FONT, configs.button_fontsize, "OUTLINE");
             r:SetDrawLayer("OVERLAY");
             break

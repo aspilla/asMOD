@@ -25,10 +25,10 @@ Cast bar for Target and Focus targets.
 - Adjustable via `ESC` > `Options` > `AddOns` > `asTargetCastBar`
   - Toggle display of the Target cast bar (Default: true).
   - Toggle display of the Focus target cast bar (Default: true).
-	- Target Cast Bar Height (Default: 17)
-	- Focus Target Cast Bar Height (Default: 17 × 1.3)
-	- Target Cast Bar Width (Default: 200)
-	- Focus Target Cast Bar Width (Default: 200 × 1.3)
+    - Target Cast Bar Height (Default: 17)
+    - Focus Target Cast Bar Height (Default: 17 × 1.3)
+    - Target Cast Bar Width (Default: 200)
+    - Focus Target Cast Bar Width (Default: 200 × 1.3)
 
 - **Move Position**: Enter the `/asConfig` command in the chat.
 - **Reset Position**: Enter the `/asClear` command in the chat to restore default settings.

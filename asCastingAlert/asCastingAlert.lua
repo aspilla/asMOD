@@ -130,6 +130,7 @@ local function init()
 
         for _, r in next, { frame.cooldown:GetRegions() } do
             if r:GetObjectType() == "FontString" then
+                ---@cast r FontString
                 r:SetFont(STANDARD_TEXT_FONT, configs.fontsize, "OUTLINE");
                 r:SetDrawLayer("OVERLAY");
                 r:SetTextColor(0, 1, 0);

@@ -135,6 +135,7 @@ local function change_item(button)
     if button.Cooldown then
         for _, r in next, { button.Cooldown:GetRegions() } do
             if r:GetObjectType() == "FontString" then
+                ---@cast r FontString
                 r:SetFont(STANDARD_TEXT_FONT, fontsize, "OUTLINE");
                 r:ClearAllPoints();
                 r:SetPoint("CENTER", button, "TOP", 0, 0);

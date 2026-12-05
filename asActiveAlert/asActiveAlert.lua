@@ -85,6 +85,7 @@ local function update_spells()
 
                 for _, r in next, { frame.cooldown:GetRegions() } do
                     if r:GetObjectType() == "FontString" then
+                        ---@cast r FontString
                         r:SetFont(STANDARD_TEXT_FONT, ns.options.FontSize, "OUTLINE");
                         r:SetDrawLayer("OVERLAY");
                         break
