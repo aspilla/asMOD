@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261207 Update
+
+### asCooldownPulse
+- Fixed an issue where flyout spells (e.g., Skyriding spells) were displayed after Patch 12.1.7, and added a new `Include flyout spells` option (Default: Off).
+
 ## 261205 Update
 
 ### asCooldownButton, asNextSkill, asCombatInfo

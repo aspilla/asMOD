@@ -9,6 +9,7 @@ local Options_Default = {
     SoundVolume = 70,
     AlertSound = false,
     ShowScaleAnim = true,
+    IncludeFlyoutSpell = false,
 };
 
 local L = {
@@ -21,6 +22,7 @@ local L = {
     SoundVolume = "Sound Volume",
     AlertSound = "Sound notification for skill ready alert.",
     ShowScaleAnim = "Scale animation for alert button",
+    IncludeFlyoutSpell = "Include flyout spells (ex. Skyriding spells)",
     Blacklist = "Blacklist Settings",
     BlacklistDesc = "Uncheck spells or items to add them to the blacklist (exclude from alerts).",
     CurrentSpec = "Specialization: ",
@@ -41,6 +43,7 @@ if GetLocale() == "koKR" then
         SoundVolume = "음성 크기",
         AlertSound = "스킬 쿨다운시 알림음 재생",
         ShowScaleAnim = "알림시 크기 애니메이션",
+        IncludeFlyoutSpell = "묶음 스킬 추가 (ex. 용 조련술 스킬 등)",
         Blacklist = "블랙리스트 설정",
         BlacklistDesc = "체크를 해제하면 해당 스킬/아이템이 블랙리스트에 등록(알림 제외)됩니다.",
         CurrentSpec = "전문화: ",

@@ -234,11 +234,13 @@ local function scan_spellbook(tab)
             break;
         end
 
-        local slottype, actionid, spellid = C_SpellBook.GetSpellBookItemType(i, Enum.SpellBookSpellBank.Player);
+        local _, _, spellid = C_SpellBook.GetSpellBookItemType(i, Enum.SpellBookSpellBank.Player);
         local ispassive = C_SpellBook.IsSpellBookItemPassive(i, Enum.SpellBookSpellBank.Player);
+        local isflyoutmember = C_SpellBook.IsSpellBookItemLooseFlyoutMember(i, Enum.SpellBookSpellBank.Player);
+
 
         if not ispassive and spellid then
-            if (slottype ~= Enum.SpellBookItemType.Flyout) then
+            if (ns.options.IncludeFlyoutSpell or not isflyoutmember) then
                 if not blacklists[spellid] then
                     local info = C_Spell.GetSpellInfo(spellid);
                     local icon = info and info.iconID;

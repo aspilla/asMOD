@@ -21,6 +21,7 @@ Displays icons for ready spell.
   - Sound Volume (Default: 70)
   - Sound notification for skill ready alert (Default: Off)
   - Scale animation for alert button (Default: On)
+  - Include flyout spells (ex. Skyriding spells, Default: Off)
 
 - `/reload` is required after changing sizes.
 - **Repositioning**: Enter the `/asconfig` command in the chat window.
@@ -57,6 +58,7 @@ Displays icons for ready spell.
   - 음성 크기 (기본 70)
   - 스킬 쿨다운시 알림음 재생 (기본 Off)
   - 알림시 크기 애니메이션 (기본 On)
+  - 묶음 스킬 추가 (ex. 용 조련술 스킬 등, 기본 Off)
 
 - 크기 변경후 `/reload` 필요
 - **위치 이동** : `/asConfig` 명령어 채팅창에 입력

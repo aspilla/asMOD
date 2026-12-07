@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261207 Update
+
+### asCooldownPulse
+- 12.1.7 이후 묶음 스킬이 표시되는 이슈 개선 (ex. 용 조련술 스킬 등), `묶음 스킬 추가` 옵션 추가로 선택 가능 (기본 Off)
+
 ## 261205 Update
 
 ### asCooldownButton, asNextSkill, asCombatInfo
