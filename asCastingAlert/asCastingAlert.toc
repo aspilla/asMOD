@@ -1,4 +1,4 @@
-﻿## Interface: 120105, 120107
+﻿## Interface: 120107, 120200
 ## Author: |cffff3399Aspilla|r [Azshara - KR]
 ## Title: |cffff3399as|rCastingAlert
 ## Notes: Targeted Spell Cast Alert
