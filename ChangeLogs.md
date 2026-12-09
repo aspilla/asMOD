@@ -2,6 +2,14 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261209 Update
+
+### asCooldownPulse
+- Changed the `Include flyout spells` option to apply immediately without requiring a UI reload.
+
+### asInformation
+- Improved stat bars to automatically scale the maximum value when a stat's base value exceeds 100 (e.g., Mastery over 100%).
+
 ## 261207 Update
 
 ### asCooldownPulse

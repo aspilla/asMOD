@@ -1,4 +1,15 @@
 local _, ns = ...;
+
+---@class ACDPBlacklistRowData
+---@field id number
+---@field isItem boolean
+
+---@class ACDPBlacklistRow : Frame
+---@field checkbox CheckButton
+---@field icon Texture
+---@field text FontString
+---@field data? ACDPBlacklistRowData
+
 local Options_Default = {
     version = 261124,
     ReadyAlertSize = 80,
@@ -116,6 +127,7 @@ local function SetupBlacklistPanel(panel)
     scrollFrame:SetScrollChild(scrollChild);
     panel.scrollchild = scrollChild;
 
+    ---@type ACDPBlacklistRow[]
     local rowPool = {};
     local headerPool = {};
 
@@ -131,6 +143,7 @@ local function SetupBlacklistPanel(panel)
     local function GetRow(idx)
         if not rowPool[idx] then
             local row = CreateFrame("Frame", nil, scrollChild);
+            ---@cast row ACDPBlacklistRow
             row:SetSize(560, 26);
 
             local cb = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate");
@@ -159,8 +172,10 @@ local function SetupBlacklistPanel(panel)
                 if row.data then
                     GameTooltip:SetOwner(row, "ANCHOR_TOPLEFT");
                     if row.data.isItem then
+                        ---@diagnostic disable-next-line: undefined-field
                         GameTooltip:SetItemByID(row.data.id);
                     else
+                        ---@diagnostic disable-next-line: undefined-field
                         GameTooltip:SetSpellByID(row.data.id);
                     end
                     GameTooltip:Show();
@@ -307,7 +322,7 @@ function ns.setup_option()
         local variable = get_variable_from_cvar_name(cvar_name)
         ACDP_Options[variable] = value;
         ns.options[variable] = value;
-        if variable == "UseBlacklist" or variable == "MinCooldown" then
+        if variable == "UseBlacklist" or variable == "MinCooldown" or variable == "IncludeFlyoutSpell" then
             ns.refresh_alerts();
         else
             bupdated = true;

@@ -10,10 +10,10 @@ local configs = {
     height = 12,
     barcolor = { r = 0.5, g = 0.5, b = 0.5 },
     statinfos = {
-        stat = { abbr = "S", textcolor = { r = 1, g = 1, b = 0.3 }, color = { r = 0.8, g = 0.8, b = 0} },
-        crit = { abbr = "C", textcolor = { r = 1, g = 0.3, b = 0.3 }, color = { r = 0.8, g = 0, b = 0 }  },
+        stat = { abbr = "S", textcolor = { r = 1, g = 1, b = 0.3 }, color = { r = 0.8, g = 0.8, b = 0 } },
+        crit = { abbr = "C", textcolor = { r = 1, g = 0.3, b = 0.3 }, color = { r = 0.8, g = 0, b = 0 } },
         haste = { abbr = "H", textcolor = { r = 0.3, g = 1, b = 0.3 }, color = { r = 0, g = 0.8, b = 0 } },
-        mastery = { abbr = "M", textcolor = { r = 0.8, g = 0.3, b = 1 }, color = { r = 0.5, g = 0.2, b = 0.8 }  },
+        mastery = { abbr = "M", textcolor = { r = 0.8, g = 0.3, b = 1 }, color = { r = 0.5, g = 0.2, b = 0.8 } },
         vers = { abbr = "V", textcolor = { r = 0.3, g = 0.3, b = 1 }, color = { r = 0.3, g = 0.3, b = 0.8 } },
     },
 };
@@ -176,7 +176,14 @@ local function check_reposition()
     update_bar_visibility(ns.versbar, ns.options.showVer);
 end
 
-local function update_bar(bar, value, minvalue, max, formatString)
+local function update_bar(bar, value, minvalue, formatString)
+    local max = 100;
+    minvalue = minvalue or 0;
+
+    if minvalue > 100 then
+        max = minvalue * 2;
+    end
+
     if bar and bar.text then
         bar:SetMinMaxValues(0, max);
         bar:SetValue(value, Enum.StatusBarInterpolation.ExponentialEaseOut);
@@ -194,15 +201,14 @@ local function update_stats()
     local versatility = GetCombatRatingBonus(CR_VERSATILITY_DAMAGE_DONE) or 0;
     local pristat = get_primarystat();
 
-    if ns.options.showCrit then update_bar(ns.critbar, crit, gvalues.minstats.crit, 100, "%.2f%%") end
-    if ns.options.showHaste then update_bar(ns.hastebar, haste, gvalues.minstats.haste, 100, "%.2f%%") end
-    if ns.options.showMastery then update_bar(ns.masterybar, mastery, gvalues.minstats.mastery, 100, "%.2f%%") end
-    if ns.options.showVer then update_bar(ns.versbar, versatility, gvalues.minstats.vers, 100, "%.2f%%") end
+    if ns.options.showCrit then update_bar(ns.critbar, crit, gvalues.minstats.crit, "%.2f%%") end
+    if ns.options.showHaste then update_bar(ns.hastebar, haste, gvalues.minstats.haste, "%.2f%%") end
+    if ns.options.showMastery then update_bar(ns.masterybar, mastery, gvalues.minstats.mastery, "%.2f%%") end
+    if ns.options.showVer then update_bar(ns.versbar, versatility, gvalues.minstats.vers, "%.2f%%") end
 
     if ns.options.showPrimary then
         local min = gvalues.minstats.stat or 0;
-        local max = min * 2;
-        update_bar(ns.primarybar, pristat, min, max, "%d");
+        update_bar(ns.primarybar, pristat, min, "%d");
     end
 end
 

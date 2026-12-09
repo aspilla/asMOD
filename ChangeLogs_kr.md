@@ -2,6 +2,14 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261209 Update
+
+### asCooldownPulse
+- `묶음 스킬 추가` 옵션 변경 시 `/reload` 없이 즉시 반영되도록 개선
+
+### asInformation
+- 기본 수치가 100을 초과하는 능력치(예: 특화 100% 이상)의 바 최대값이 자동 조정되도록 개선
+
 ## 261207 Update
 
 ### asCooldownPulse
