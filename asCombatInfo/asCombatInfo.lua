@@ -1,4 +1,6 @@
 ﻿local _, ns    = ...;
+local version  = select(4, GetBuildInfo());
+local is1220   = version and version >= 120200;
 
 local configs  = {
     combatalpha = 1,
@@ -16,20 +18,55 @@ local function getglobal(var)
     return _G[var];
 end
 
+local pending_viewers = {};
+
+local function is_viewer_restricted(viewer)
+    if not is1220 or not C_Secrets then
+        return false;
+    end
+
+    if viewer == BuffIconCooldownViewer or viewer == BuffBarCooldownViewer then
+        return C_Secrets.ShouldAurasBeSecret and C_Secrets.ShouldAurasBeSecret() or false;
+    end
+
+    return C_Secrets.ShouldCooldownsBeSecret and C_Secrets.ShouldCooldownsBeSecret() or false;
+end
+
+local function can_access_frame(frame)
+    if not is1220 then
+        return true;
+    end
+
+    if frame and frame.CanBeAccessedInContext then
+        local ok = frame:CanBeAccessedInContext();
+        return not issecretvalue(ok) and ok;
+    end
+
+    return true;
+end
+
 local main_frame = CreateFrame("Frame");
 local function update_bars(viewer)
     if not ns.options.ChangeBuffBar then
         return;
     end
 
+    if is_viewer_restricted(viewer) then
+        pending_viewers[viewer] = true;
+        return;
+    end
+
+    local alignbar = not is1220 and (ns.options.TopAlignedBar or ns.options.BottomAlignedBar);
     local visiblechilds = {}
     for child in viewer.itemFramePool:EnumerateActive() do
-        if ns.options.TopAlignedBar or ns.options.BottomAlignedBar then
-            if child:IsShown() then
+        if can_access_frame(child) then
+            if alignbar then
+                if child:IsShown() then
+                    table.insert(visiblechilds, child)
+                end
+            else
                 table.insert(visiblechilds, child)
             end
-        else
-            table.insert(visiblechilds, child)
         end
     end
 
@@ -94,30 +131,32 @@ local function update_bars(viewer)
     end
 
 
-    if ns.options.TopAlignedBar then
-        local buttonheight = visiblechilds[1]:GetHeight()
+    if not is1220 then
+        if ns.options.TopAlignedBar then
+            local buttonheight = visiblechilds[1]:GetHeight()
 
-        table.sort(visiblechilds, function(a, b)
-            return a.layoutIndex < b.layoutIndex;
-        end)
+            table.sort(visiblechilds, function(a, b)
+                return a.layoutIndex < b.layoutIndex;
+            end)
 
-        for i, child in ipairs(visiblechilds) do
-            local point, relativeTo, relativePoint, x, y = child:GetPoint(1);
-            if relativeTo then
-                child:ClearAllPoints();
-                child:SetPoint(point, relativeTo, relativePoint, x, -((buttonheight - 9) * (i - 1)));
+            for i, child in ipairs(visiblechilds) do
+                local point, relativeTo, relativePoint, x, y = child:GetPoint(1);
+                if relativeTo then
+                    child:ClearAllPoints();
+                    child:SetPoint(point, relativeTo, relativePoint, x, -((buttonheight - 9) * (i - 1)));
+                end
             end
-        end
-    elseif ns.options.BottomAlignedBar then
-        local buttonheight = visiblechilds[1]:GetHeight()
+        elseif ns.options.BottomAlignedBar then
+            local buttonheight = visiblechilds[1]:GetHeight()
 
-        table.sort(visiblechilds, function(a, b)
-            return a.layoutIndex < b.layoutIndex;
-        end)
+            table.sort(visiblechilds, function(a, b)
+                return a.layoutIndex < b.layoutIndex;
+            end)
 
-        for i, child in ipairs(visiblechilds) do
-            child:ClearAllPoints();
-            child:SetPoint("BOTTOM", viewer, "BOTTOM", 0, ((buttonheight - 9) * (i - 1)));
+            for i, child in ipairs(visiblechilds) do
+                child:ClearAllPoints();
+                child:SetPoint("BOTTOM", viewer, "BOTTOM", 0, ((buttonheight - 9) * (i - 1)));
+            end
         end
     end
 end
@@ -155,6 +194,11 @@ local function update_buttons(viewer, forced)
         return
     end
 
+    if is_viewer_restricted(viewer) then
+        pending_viewers[viewer] = true;
+        return;
+    end
+
     local isbar = (viewer == BuffBarCooldownViewer);
     if isbar then
         update_bars(viewer);
@@ -162,14 +206,17 @@ local function update_buttons(viewer, forced)
     end
 
     local isbuff = (viewer == BuffIconCooldownViewer);
+    local alignbuff = not is1220 and ns.options.AlignedBuff;
     local visiblechilds = {}
     for child in viewer.itemFramePool:EnumerateActive() do
-        if isbuff and ns.options.AlignedBuff then
-            if child:IsShown() then
+        if can_access_frame(child) then
+            if isbuff and alignbuff then
+                if child:IsShown() then
+                    table.insert(visiblechilds, child)
+                end
+            else
                 table.insert(visiblechilds, child)
             end
-        else
-            table.insert(visiblechilds, child)
         end
     end
 
@@ -244,14 +291,16 @@ local function update_buttons(viewer, forced)
                 button.border:SetAllPoints(button);
                 button.border:SetColorTexture(0, 0, 0, 1);
 
-                button.nextspell = button:CreateTexture(nil, "OVERLAY");
-                button.nextspell:SetDrawLayer("OVERLAY", 7);
-                button.nextspell:SetAtlas("talents-node-circle-greenglow");
-                button.nextspell:SetPoint("CENTER", button, "CENTER", 0, 0);
-                button.nextspell:SetSize(width / 2 + 3, width / 2 + 3);
-                button.nextsize = 1;
+                if not is1220 then
+                    button.nextspell = button:CreateTexture(nil, "OVERLAY");
+                    button.nextspell:SetDrawLayer("OVERLAY", 7);
+                    button.nextspell:SetAtlas("talents-node-circle-greenglow");
+                    button.nextspell:SetPoint("CENTER", button, "CENTER", 0, 0);
+                    button.nextspell:SetSize(width / 2 + 3, width / 2 + 3);
+                    button.nextsize = 1;
 
-                button.nextspell:Hide();
+                    button.nextspell:Hide();
+                end
             else
                 button.border:SetAlpha(1)
             end
@@ -287,34 +336,36 @@ local function update_buttons(viewer, forced)
                 end
             end
 
-            local function on_update()
-                if button.cooldownUseAuraDisplayTime == true then
-                    button.border:SetColorTexture(0, 1, 1);
-                else
-                    button.border:SetColorTexture(0, 0, 0);
-                end
-
-                if ns.options.AlertAssitedSpell then
-                    if ns.nextspellid and ns.nextspellid == button.asspellid then
-                        button.nextspell:Show();
-                        if button.nextsize == 1 then
-                            button.nextspell:SetSize(width / 3, width / 3);
-                            button.nextsize = 0;
-                        else
-                            button.nextspell:SetSize(width, width);
-                            button.nextsize = 1;
-                        end
+            if not is1220 then
+                local function on_update()
+                    if button.cooldownUseAuraDisplayTime == true then
+                        button.border:SetColorTexture(0, 1, 1);
                     else
-                        button.nextspell:Hide();
+                        button.border:SetColorTexture(0, 0, 0);
+                    end
+
+                    if ns.options.AlertAssitedSpell then
+                        if ns.nextspellid and ns.nextspellid == button.asspellid then
+                            button.nextspell:Show();
+                            if button.nextsize == 1 then
+                                button.nextspell:SetSize(width / 3, width / 3);
+                                button.nextsize = 0;
+                            else
+                                button.nextspell:SetSize(width, width);
+                                button.nextsize = 1;
+                            end
+                        else
+                            button.nextspell:Hide();
+                        end
                     end
                 end
-            end
 
-            if button.astimer then
-                button.astimer:Cancel();
-            end
+                if button.astimer then
+                    button.astimer:Cancel();
+                end
 
-            button.astimer = C_Timer.NewTicker(0.2, on_update);
+                button.astimer = C_Timer.NewTicker(0.2, on_update);
+            end
             button.bconfiged = true;
         end
 
@@ -343,6 +394,10 @@ local function update_buttons(viewer, forced)
                 end
             end
         end
+    end
+
+    if is1220 and isbuff then
+        return;
     end
 
     local isHorizontal = viewer.isHorizontal;
@@ -535,7 +590,7 @@ do
             wipe(ns.hotkeys);
         end
 
-        if ns.options.AlertAssitedSpell and timer == nil then
+        if not is1220 and ns.options.AlertAssitedSpell and timer == nil then
             timer = C_Timer.NewTicker(0.2, on_update);
         end
 
@@ -552,11 +607,36 @@ do
                 end
 
 
-                if viewer == BuffBarCooldownViewer then
-                    for child in viewer.itemFramePool:EnumerateActive() do
-                        if child.__aci_hooked == nil then
-                            child.__aci_hooked = true;
-                            if (ns.options.TopAlignedBar or ns.options.BottomAlignedBar) then
+                if not is1220 then
+                    if viewer == BuffBarCooldownViewer then
+                        for child in viewer.itemFramePool:EnumerateActive() do
+                            if child.__aci_hooked == nil then
+                                child.__aci_hooked = true;
+                                if (ns.options.TopAlignedBar or ns.options.BottomAlignedBar) then
+                                    child:HookScript("OnShow", function()
+                                        add_todolist(viewer);
+                                    end)
+
+                                    child:HookScript("OnHide", function()
+                                        add_todolist(viewer);
+                                    end)
+                                elseif ns.options.HideBarName then
+                                    child:HookScript("OnShow", function()
+                                        add_todolist(viewer);
+                                    end)
+                                else
+                                    child:HookScript("OnShow", function()
+                                        if child.bconfiged == nil then
+                                            add_todolist(viewer);
+                                        end
+                                    end)
+                                end
+                            end
+                        end
+                    elseif viewer == BuffIconCooldownViewer then
+                        for child in viewer.itemFramePool:EnumerateActive() do
+                            if child.__aci_hooked == nil then
+                                child.__aci_hooked = true;
                                 child:HookScript("OnShow", function()
                                     add_todolist(viewer);
                                 end)
@@ -564,30 +644,7 @@ do
                                 child:HookScript("OnHide", function()
                                     add_todolist(viewer);
                                 end)
-                            elseif ns.options.HideBarName then
-                                child:HookScript("OnShow", function()
-                                    add_todolist(viewer);
-                                end)
-                            else
-                                child:HookScript("OnShow", function()
-                                    if child.bconfiged == nil then
-                                        add_todolist(viewer);
-                                    end
-                                end)
                             end
-                        end
-                    end
-                elseif viewer == BuffIconCooldownViewer then
-                    for child in viewer.itemFramePool:EnumerateActive() do
-                        if child.__aci_hooked == nil then
-                            child.__aci_hooked = true;
-                            child:HookScript("OnShow", function()
-                                add_todolist(viewer);
-                            end)
-
-                            child:HookScript("OnHide", function()
-                                add_todolist(viewer);
-                            end)
                         end
                     end
                 end
@@ -606,7 +663,9 @@ end
 
 local function set_viewersalpha(alpha)
     for _, viewer in ipairs(viewers) do
-        viewer:SetAlpha(alpha);
+        if viewer then
+            viewer:SetAlpha(alpha);
+        end
     end
 end
 
@@ -647,6 +706,13 @@ local function on_event(self, event, arg)
         if ns.options.CombatAlphaChange then
             set_viewersalpha(configs.normalalpha);
         end
+
+        if is1220 and next(pending_viewers) then
+            for viewer in pairs(pending_viewers) do
+                pending_viewers[viewer] = nil;
+                add_todolist(viewer);
+            end
+        end
     elseif event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then
         delayedupdate();
     else
@@ -662,13 +728,13 @@ local function on_event(self, event, arg)
     end
 end
 
-main_frame:RegisterEvent("ADDON_LOADED");
 main_frame:RegisterEvent("PLAYER_ENTERING_WORLD");
-main_frame:RegisterEvent("PLAYER_REGEN_DISABLED");
-main_frame:RegisterEvent("PLAYER_REGEN_ENABLED");
+main_frame:RegisterEvent("ADDON_LOADED");
 main_frame:RegisterEvent("TRAIT_CONFIG_UPDATED");
 main_frame:RegisterEvent("TRAIT_CONFIG_LIST_UPDATED");
 main_frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
+main_frame:RegisterEvent("PLAYER_REGEN_DISABLED");
+main_frame:RegisterEvent("PLAYER_REGEN_ENABLED");
 main_frame:RegisterEvent("UPDATE_BINDINGS");
 main_frame:RegisterEvent("ACTIONBAR_SLOT_CHANGED");
 main_frame:RegisterEvent("COOLDOWN_VIEWER_DATA_LOADED");

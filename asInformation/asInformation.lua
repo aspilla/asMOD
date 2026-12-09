@@ -1,4 +1,6 @@
 local _, ns = ...;
+local version = select(4, GetBuildInfo());
+local is1220 = version and version >= 120200;
 
 local configs = {
     combatalpha = 1,
@@ -176,6 +178,18 @@ local function check_reposition()
     update_bar_visibility(ns.versbar, ns.options.showVer);
 end
 
+local function can_set_bar_value(value)
+    if not issecretvalue(value) then
+        return true;
+    end
+
+    if hassecrettag and Enum.SecretTag and Enum.SecretTag.Quantity then
+        return hassecrettag(value, Enum.SecretTag.Quantity);
+    end
+
+    return not is1220;
+end
+
 local function update_bar(bar, value, minvalue, formatString)
     local max = 100;
     minvalue = minvalue or 0;
@@ -186,7 +200,11 @@ local function update_bar(bar, value, minvalue, formatString)
 
     if bar and bar.text then
         bar:SetMinMaxValues(0, max);
-        bar:SetValue(value, Enum.StatusBarInterpolation.ExponentialEaseOut);
+        if can_set_bar_value(value) then
+            bar:SetValue(value, Enum.StatusBarInterpolation.ExponentialEaseOut);
+        else
+            bar:SetValue(minvalue, Enum.StatusBarInterpolation.ExponentialEaseOut);
+        end
         bar.text:SetText(string.format(formatString, value));
 
         bar.minbar:SetMinMaxValues(0, max);

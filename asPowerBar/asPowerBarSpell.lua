@@ -1,4 +1,6 @@
 local _, ns = ...;
+local version = select(4, GetBuildInfo());
+local is1220 = version and version >= 120200;
 
 local gvalue = {
     spellid = nil,
@@ -164,6 +166,10 @@ local timer = nil;
 main_frame:SetScript("OnEvent", on_event);
 
 function ns.setup_spell(spellid)
+    if is1220 then
+        return;
+    end
+
     if spellid and ns.options.ShowClassResource then
         if spellid == 228477 then
             ns.setup_max_spell(6);
@@ -200,5 +206,6 @@ function ns.clear_spell()
 
     if timer then
         timer:Cancel();
+        timer = nil;
     end
 end
