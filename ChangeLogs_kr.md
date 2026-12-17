@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261217 Update
+
+### asCastBar, asTargetCastBar, asUnitFrame, asDBMCastingAlert
+- 시전 바에 주문의 `name` 대신 `displayName`(표시 이름)이 출력되도록 개선
+
 ## 261209 Update
 
 ### asCooldownPulse

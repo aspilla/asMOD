@@ -186,11 +186,11 @@ local function check_casting(castbar, event, unit, complete)
     if UnitExists(unit) then
         local bchannel = false;
         local stages = nil;
-        local name, _, texture, start, endTime, isTradeSkill, castID, notInterruptible, spellid = UnitCastingInfo(
+        local name, displayname, texture, start, endTime, isTradeSkill, castID, notInterruptible, spellid = UnitCastingInfo(
             unit);
 
         if not name then
-            name, _, texture, start, endTime, isTradeSkill, notInterruptible, spellid, _, stages = UnitChannelInfo(
+            name, displayname, texture, start, endTime, isTradeSkill, notInterruptible, spellid, _, stages = UnitChannelInfo(
                 unit);
             bchannel = true;
         end
@@ -245,7 +245,7 @@ local function check_casting(castbar, event, unit, complete)
             local _, class = UnitClass(unit)
             local color = class and C_ClassColor.GetClassColor(class) or configs.interruptcolor;
             bar:SetStatusBarColor(color:GetRGB());
-            text:SetText(name);
+            text:SetText(displayname);
             frameicon:Show();
             castbar:Show();
 

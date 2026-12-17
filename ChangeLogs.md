@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261217 Update
+
+### asCastBar, asTargetCastBar, asUnitFrame, asDBMCastingAlert
+- Updated cast bars to display the spell's `displayName` instead of `name` when casting or channeling.
+
 ## 261209 Update
 
 ### asCooldownPulse

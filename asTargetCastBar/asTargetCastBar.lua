@@ -202,11 +202,11 @@ local function check_casting(castbar, event, interuptedby, complete)
     if UnitExists(unit) then
         local bchannel = false;
         local numStages = nil;
-        local name, _, texture, start, endTime, isTradeSkill, castID, notInterruptible, spellid = UnitCastingInfo(
+        local name, displayname, texture, start, endTime, isTradeSkill, castID, notInterruptible, spellid = UnitCastingInfo(
             unit);
 
         if not name then
-            name, _, texture, start, endTime, isTradeSkill, notInterruptible, spellid, _, numStages = UnitChannelInfo(
+            name, displayname, texture, start, endTime, isTradeSkill, notInterruptible, spellid, _, numStages = UnitChannelInfo(
                 unit);
             bchannel = true;
         end
@@ -260,7 +260,7 @@ local function check_casting(castbar, event, interuptedby, complete)
 
             local color = configs.interruptcolor;
             bar:SetStatusBarColor(color:GetRGB());
-            text:SetText(name);
+            text:SetText(displayname);
             show_raidicon(unit, mark);
             frameicon:Show();
             castbar:Show();

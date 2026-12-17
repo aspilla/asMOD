@@ -66,10 +66,10 @@ local function on_update()
             if unit and UnitExists(unit) and UnitClassification(unit) ~= "minus" and UnitThreatSituation("player", unit) then
                 local bchannel = false;
                 local duration = nil;
-                local name, _, texture, starttime, endtime, _, _, notInterruptible, spellid = UnitCastingInfo(unit);
+                local name, displayname, texture, starttime, endtime, _, _, notInterruptible, spellid = UnitCastingInfo(unit);
                 if not name then
                     bchannel = true;
-                    name, _, texture, starttime, endtime, _, notInterruptible, spellid = UnitChannelInfo(unit);
+                    name, displayname, texture, starttime, endtime, _, notInterruptible, spellid = UnitChannelInfo(unit);
                     duration = UnitChannelDuration(unit);
                 else
                     duration = UnitCastingDuration(unit);
@@ -84,7 +84,7 @@ local function on_update()
 
                     castingInfos[unit] = {
                         texture = texture,
-                        name = name,
+                        name = displayname,
                         duration = duration,
                         spellid = spellid,
                         notInterruptible = notInterruptible,
