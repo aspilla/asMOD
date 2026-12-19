@@ -29,6 +29,7 @@ local L = {
     LoadDefault = "Load Default",
     Add = "Add",
     Remove = "Remove",
+    CurrentSpec = "Specialization: ",
 }
 
 
@@ -50,6 +51,7 @@ if GetLocale() == "koKR" then
         LoadDefault = "기본 설정",
         Add = "추가",
         Remove = "제거",
+        CurrentSpec = "전문화: ",
     }
 end
 local Options_DefaultSpells = {
@@ -127,12 +129,97 @@ local Options_DefaultSpells = {
 
 ns.options = CopyTable(Options_Default);
 ns.show_list = {};
+ns.option_initialized = false;
 
 local tempoption = {};
 
-ns.buffpanel = CreateFrame("Frame")
+---@class ACDBBuffPanel : Frame
+---@field title? FontString
+---@field specText? FontString
+---@field bufflisttext? FontString
+---@field scrollframe? ScrollFrame
+---@field scrollchild? Frame
+
+ns.buffpanel = CreateFrame("Frame") --[[@as ACDBBuffPanel]]
+
+function ns.get_current_spec_id()
+    local specIndex = C_SpecializationInfo.GetSpecialization();
+    if specIndex and specIndex > 0 then
+        local specID = C_SpecializationInfo.GetSpecializationInfo(specIndex);
+        if specID and specID > 0 then
+            return specID;
+        end
+    end
+    return 1;
+end
+
+function ns.get_current_spec_name()
+    local specIndex = C_SpecializationInfo.GetSpecialization();
+    if specIndex and specIndex > 0 then
+        local _, name = C_SpecializationInfo.GetSpecializationInfo(specIndex);
+        if name and name ~= "" then
+            return name;
+        end
+    end
+    return SPECIALIZATION or "Specialization";
+end
+
+local function migrate_spelllist()
+    if type(ACDB_Spelllist) ~= "table" then
+        ACDB_Spelllist = {};
+        return;
+    end
+
+    local is_legacy = false;
+    for _, v in pairs(ACDB_Spelllist) do
+        if type(v) ~= "table" then
+            is_legacy = true;
+            break;
+        end
+    end
+
+    if is_legacy then
+        local legacy = CopyTable(ACDB_Spelllist);
+        ACDB_Spelllist = {};
+        local _, _, classID = UnitClass("player");
+        if classID then
+            local numSpecs = C_SpecializationInfo.GetNumSpecializationsForClassID(classID);
+            for i = 1, numSpecs do
+                local specID = GetSpecializationInfoForClassID(classID, i);
+                if specID and specID > 0 then
+                    ACDB_Spelllist[specID] = CopyTable(legacy);
+                end
+            end
+        end
+        local currSpecID = ns.get_current_spec_id();
+        if not ACDB_Spelllist[currSpecID] then
+            ACDB_Spelllist[currSpecID] = CopyTable(legacy);
+        end
+    end
+end
+
+function ns.get_spec_spelllist()
+    local specID = ns.get_current_spec_id();
+    if type(ACDB_Spelllist) ~= "table" then
+        ACDB_Spelllist = {};
+    end
+    if type(ACDB_Spelllist[specID]) ~= "table" then
+        ACDB_Spelllist[specID] = CopyTable(Options_DefaultSpells);
+    end
+    return ACDB_Spelllist[specID], specID;
+end
+
+function ns.load_spec_spelllist()
+    local specList = ns.get_spec_spelllist();
+    ns.show_list = CopyTable(specList);
+    ns.refresh_list();
+end
 
 function ns.refresh_list()
+    if ns.buffpanel.specText then
+        local specName = ns.get_current_spec_name();
+        ns.buffpanel.specText:SetText(L.CurrentSpec .. "|cffffd100" .. specName .. "|r");
+    end
     if ns.buffpanel.bufflisttext then
         local text = "";
         for id, value in pairs(ns.show_list) do
@@ -147,8 +234,8 @@ function ns.refresh_list()
     end
 end
 
-local function SetupSubOption(panel, titlename, coption, soption)
-    local curr_y = 0;
+local function SetupSubOption(panel, titlename)
+    local curr_y = -15;
     local y_adder = -40;
 
     if panel.scrollframe then
@@ -157,8 +244,19 @@ local function SetupSubOption(panel, titlename, coption, soption)
         panel.scrollframe = nil;
     end
 
+    if not panel.title then
+        panel.title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+        panel.title:SetPoint("TOP")
+    end
+    panel.title:SetText(titlename)
+
+    if not panel.specText then
+        panel.specText = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+        panel.specText:SetPoint("TOP", panel.title, "BOTTOM", 0, -4)
+    end
+
     panel.scrollframe = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
-    panel.scrollframe:SetPoint("TOPLEFT", 3, -4)
+    panel.scrollframe:SetPoint("TOPLEFT", 3, -40)
     panel.scrollframe:SetPoint("BOTTOMRIGHT", -27, 4)
 
     -- Create the scrolling child frame, set its width to fit, and give it an arbitrary minimum height (such as 1)
@@ -166,13 +264,6 @@ local function SetupSubOption(panel, titlename, coption, soption)
     panel.scrollframe:SetScrollChild(panel.scrollchild)
     panel.scrollchild:SetWidth(600)
     panel.scrollchild:SetHeight(1)
-
-    -- add widgets to the panel as desired
-    local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    title:SetPoint("TOP")
-    title:SetText(titlename)
-
-    curr_y = curr_y + y_adder;
 
     local localeTexts = { L.SpellID, L.Priority };
 
@@ -195,8 +286,9 @@ local function SetupSubOption(panel, titlename, coption, soption)
     btn0:SetText(L.LoadDefault)
     btn0:SetWidth(100)
     btn0:SetScript("OnClick", function()
-        ACDB_Spelllist = CopyTable(Options_DefaultSpells);
-        ns.show_list = CopyTable(ACDB_Spelllist);
+        local _, specID = ns.get_spec_spelllist();
+        ACDB_Spelllist[specID] = CopyTable(Options_DefaultSpells);
+        ns.show_list = CopyTable(ACDB_Spelllist[specID]);
         ns.scan_spells();
         ns.refresh_list();
     end);
@@ -284,12 +376,11 @@ local function SetupSubOption(panel, titlename, coption, soption)
     btn:SetWidth(100)
     btn:SetScript("OnClick", function()
         local newspell = editBox:GetNumber();
-        local newtype = tonumber(UIDropDownMenu_GetSelectedValue(dropDown));
+        local newtype = tonumber(UIDropDownMenu_GetSelectedValue(dropDown)) or 0;
         if newspell and newspell > 0 then
-            coption[newspell] = newtype;
-            if soption then
-                soption[newspell] = newtype;
-            end
+            local specList = ns.get_spec_spelllist();
+            specList[newspell] = newtype;
+            ns.show_list[newspell] = newtype;
             ns.scan_spells();
             ns.refresh_list();
         end
@@ -304,10 +395,9 @@ local function SetupSubOption(panel, titlename, coption, soption)
     btn2:SetScript("OnClick", function()
         local newspell = editBox:GetNumber();
         if newspell and newspell > 0 then
-            coption[newspell] = nil;
-            if soption then
-                soption[newspell] = nil;
-            end
+            local specList = ns.get_spec_spelllist();
+            specList[newspell] = nil;
+            ns.show_list[newspell] = nil;
             ns.scan_spells();
             ns.refresh_list();
         end
@@ -322,6 +412,10 @@ local function SetupSubOption(panel, titlename, coption, soption)
     panel.bufflisttext:SetTextColor(1, 1, 1);
     panel.bufflisttext:SetJustifyH("LEFT");
     panel.bufflisttext:Show();
+
+    panel:SetScript("OnShow", function()
+        ns.load_spec_spelllist();
+    end);
 
     ns.scan_spells();
     ns.refresh_list();
@@ -350,16 +444,12 @@ function ns.setup_option()
         ACDB_Options = {};
         ACDB_Options = CopyTable(Options_Default);
         ACDB_Spelllist = {};
-        ACDB_Spelllist = CopyTable(Options_DefaultSpells);
         ACDB_Positions_1 = {};
         ACDB_Positions_2 = {};
         ACDB_Positions_3 = {};
     end
 
-    if ACDB_Spelllist == nil then
-        ACDB_Spelllist = {};
-        ACDB_Spelllist = CopyTable(Options_DefaultSpells);
-    end
+    migrate_spelllist();
 
     if ACDB_Positions_1 == nil then
         ACDB_Positions_1 = {};
@@ -374,7 +464,8 @@ function ns.setup_option()
     end
 
     ns.options = CopyTable(ACDB_Options);
-    ns.show_list = CopyTable(ACDB_Spelllist);
+    ns.option_initialized = true;
+    ns.load_spec_spelllist();
 
     for variable, _ in pairs(Options_Default) do
         if variable ~= "version" then
@@ -418,7 +509,7 @@ function ns.setup_option()
 
     Settings.RegisterAddOnCategory(category)
 
-    SetupSubOption(ns.buffpanel, L.SpellList, ns.show_list, ACDB_Spelllist);
+    SetupSubOption(ns.buffpanel, L.SpellList);
     EventRegistry:RegisterCallback("SettingsPanel.OnHide", function()
         if bupdated then
             if (GetLocale() == "koKR") then

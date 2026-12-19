@@ -74,14 +74,16 @@ local function check_spellcooldown(spellid)
     local durationinfo = C_Spell.GetSpellChargeDuration(spellid);
     local _, notenough = C_Spell.IsSpellUsable(spellid);
 
-    ns.setup_max_spell(chargeinfo.maxCharges);
-    ns.combocountbar:SetMinMaxValues(0, chargeinfo.maxCharges)
-    ns.combocountbar:SetValue(chargeinfo.currentCharges, ns.bartype);
+    if chargeinfo then
+        ns.setup_max_spell(chargeinfo.maxCharges);
+        ns.combocountbar:SetMinMaxValues(0, chargeinfo.maxCharges)
+        ns.combocountbar:SetValue(chargeinfo.currentCharges, ns.bartype);
+    end
 
     if gvalue.maxspell == 1 then
         durationinfo = C_Spell.GetSpellCooldownDuration(spellid);
-        ns.chargebar:SetTimerDuration(durationinfo, 1, 0);
-    else
+    end
+    if durationinfo then
         ns.chargebar:SetTimerDuration(durationinfo, 1, 0);
     end
 

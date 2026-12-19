@@ -21,7 +21,7 @@ local backdropConfig = {
 }
 
 local _, class       = UnitClass("player")
-ns.classcolor        = C_ClassColor.GetClassColor(class);
+ns.classcolor        = class and C_ClassColor.GetClassColor(class) or CreateColor(1, 1, 1);
 
 local main_frame     = CreateFrame("Frame", nil, UIParent);
 ns.main_frame        = main_frame;

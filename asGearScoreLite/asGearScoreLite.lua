@@ -90,10 +90,10 @@ local function update_target()
 
     for i = 1, #itemslots do
         local slot = C_PaperDollInfo.GetInventorySlotInfo(itemslots[i]);
-        local link = GetInventoryItemLink(unit, slot);
+        local link = slot and GetInventoryItemLink(unit, slot);
         local leveltext = leveltexts[unit][i];
 
-        if link then
+        if slot and link then
             local _, _, quality = C_Item.GetItemInfo(link);
             --local level = C_Item.GetDetailedItemLevelInfo(link);
             local level = get_levelfromslot(unit, slot)

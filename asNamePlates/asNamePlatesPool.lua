@@ -1,5 +1,9 @@
 local _, ns = ...;
 
+---@class asNamePlatesBuffFrameTemplate : Frame
+---@field icon Texture
+---@field border Texture
+
 local objects = {};
 local point = 0;
 local CONFIG_POOL_SIZE = 50;

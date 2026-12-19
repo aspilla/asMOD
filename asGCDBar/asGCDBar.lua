@@ -11,7 +11,9 @@ local main_frame = CreateFrame("Frame", nil, UIParent)
 
 local function on_update()
     local durationinfo = C_Spell.GetSpellCooldownDuration(61304);
-    main_frame.gcdbar:SetTimerDuration(durationinfo, 0, Enum.StatusBarTimerDirection.RemainingTime);
+    if durationinfo then
+        main_frame.gcdbar:SetTimerDuration(durationinfo, 0, Enum.StatusBarTimerDirection.RemainingTime);
+    end
 end
 
 local function on_event(self, event)

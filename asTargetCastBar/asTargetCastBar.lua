@@ -83,6 +83,7 @@ local function setup_castbar()
 
     if not castbar:GetScript("OnEnter") then
         castbar:SetScript("OnEnter", function(self)
+            ---@cast self Frame|{ castspellid?: number }
             if self.castspellid then
                 GameTooltip_SetDefaultAnchor(GameTooltip, self);
                 GameTooltip:SetSpellByID(self.castspellid);

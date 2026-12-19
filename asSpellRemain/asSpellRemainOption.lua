@@ -78,7 +78,12 @@ ns.spellinfo = {
 
 
 local tempoption = {};
-ns.buffpanel = CreateFrame("Frame")
+---@class ASPRBuffPanel : Frame
+---@field bufflisttext? FontString
+---@field scrollframe? ScrollFrame
+---@field scrollchild? Frame
+
+ns.buffpanel = CreateFrame("Frame") --[[@as ASPRBuffPanel]]
 
 local function get_spellinfo(spellid)
     if not spellid then

@@ -1,5 +1,9 @@
 local _, ns      = ...;
 
+---@class asPETAButtonTemplate : Frame
+---@field icon Texture
+---@field border Texture
+
 local main_frame = CreateFrame("Frame", nil, UIParent);
 
 local configs    = {

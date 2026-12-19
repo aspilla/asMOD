@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261219 Update
+
+### asCooldownButton
+- Changed the Defensive Spell List (`ACDB_Spelllist`) to be managed separately per specialization.
+
 ## 261217 Update
 
 ### asCastBar, asTargetCastBar, asUnitFrame, asDBMCastingAlert

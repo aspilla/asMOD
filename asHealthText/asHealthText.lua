@@ -115,7 +115,7 @@ local function update_threat()
 
         if (display and display ~= 0) then
             ns.threat_value:SetText(format("%1.0f", display) .. "%");
-            local r, g, b = GetThreatStatusColor(status)
+            local r, g, b = GetThreatStatusColor(status or 0)
             ns.threat_value:SetTextColor(r, g, b, 1);
             ns.threat_value:Show();
         else

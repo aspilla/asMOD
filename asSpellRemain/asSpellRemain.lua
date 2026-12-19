@@ -9,12 +9,15 @@ local configs = {
 }
 
 
+---@class ASPRTextFrame : Frame
+---@field text FontString
+
 local main_frame = CreateFrame("Frame", nil, UIParent);
 
 local function setupUI()
     ns.setup_option();
 
-    ns.textframe = CreateFrame("Frame", nil, UIParent);
+    ns.textframe = CreateFrame("Frame", nil, UIParent) --[[@as ASPRTextFrame]];
     local textframe = ns.textframe;
 
     textframe:SetFrameStrata("LOW");

@@ -7,6 +7,8 @@ local _, ns = ...;
 ---@field cooldown Cooldown | CooldownFrameTemplate
 ---@field count FontString
 ---@field hotkey FontString
+---@field spellid? number
+---@field itemid? number
 
 
 ns.tbuttons       = {};
@@ -272,6 +274,7 @@ local function create_button(size)
 
     if not frame:GetScript("OnEnter") then
         frame:SetScript("OnEnter", function(self)
+            ---@cast self asCooldownButtonFrameTemplate
             if self.spellid then
                 GameTooltip_SetDefaultAnchor(GameTooltip, self);
                 GameTooltip:SetSpellByID(self.spellid);
@@ -415,8 +418,12 @@ do
     delayedupdate = function(idx)
         local function cp()
             timer[idx] = nil;
+            if not ns.option_initialized then
+                return;
+            end
             ns.check_hotkeys();
             if idx == asenums.HOTKEYSPELL then
+                ns.load_spec_spelllist();
                 ns.scan_spells();
             end
         end
@@ -428,7 +435,7 @@ do
     end
 end
 
-local function on_event(self, event)
+local function on_event(self, event, unit)
     if event == "PLAYER_REGEN_DISABLED" then
         if ns.options.CombatAlphaChange then
             main_frame:SetAlpha(configs.combatalpha);
@@ -445,8 +452,13 @@ local function on_event(self, event)
                 main_frame:SetAlpha(configs.normalalpha);
             end
         end
+        delayedupdate(asenums.HOTKEYSPELL);
     elseif event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then
         delayedupdate(asenums.HOTKEY);
+    elseif event == "PLAYER_SPECIALIZATION_CHANGED" then
+        if not unit or unit == "player" then
+            delayedupdate(asenums.HOTKEYSPELL);
+        end
     else
         delayedupdate(asenums.HOTKEYSPELL);
     end
@@ -474,6 +486,7 @@ main_frame:SetFrameStrata("LOW");
 main_frame:RegisterEvent("TRAIT_CONFIG_UPDATED");
 main_frame:RegisterEvent("TRAIT_CONFIG_LIST_UPDATED");
 main_frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED");
+main_frame:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED");
 main_frame:RegisterEvent("PLAYER_REGEN_DISABLED");
 main_frame:RegisterEvent("PLAYER_REGEN_ENABLED");
 main_frame:RegisterEvent("PLAYER_ENTERING_WORLD");

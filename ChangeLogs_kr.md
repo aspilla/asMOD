@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261219 Update
+
+### asCooldownButton
+- 생존기 스킬 목록(`ACDB_Spelllist`)을 전문화(특성)별로 따로 관리하도록 변경
+
 ## 261217 Update
 
 ### asCastBar, asTargetCastBar, asUnitFrame, asDBMCastingAlert

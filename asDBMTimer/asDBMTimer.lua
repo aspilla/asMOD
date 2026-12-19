@@ -1,5 +1,19 @@
 ﻿local _, ns = ...;
 
+---@class asDBMTimerFrameTemplate : Button
+---@field icon Texture
+---@field border Texture
+---@field cooltext FontString
+---@field text FontString
+---@field icons Texture[]
+
+---@class asDBMTimerFrame : Frame
+---@field buttons (Button|asDBMTimerFrameTemplate)[]
+
+---@class asDBMTextFrame : Frame
+---@field text FontString
+---@field icons Texture[]
+
 local configs = {
     font = STANDARD_TEXT_FONT,
     coolfontsize = 15,
@@ -18,7 +32,7 @@ local configs = {
 local function setupUI()
     ns.setup_option();
 
-    ns.asDBMTimer = CreateFrame("Frame", nil, UIParent);
+    ns.asDBMTimer = CreateFrame("Frame", nil, UIParent) --[[@as asDBMTimerFrame]];
     local timerframe = ns.asDBMTimer;
     timerframe:SetFrameStrata("LOW");
     timerframe:SetPoint("CENTER", UIParent, "CENTER", configs.xpoint, configs.ypoint)
@@ -81,7 +95,7 @@ local function setupUI()
     end
 
 
-    ns.asDBMText = CreateFrame("Frame", nil, UIParent);
+    ns.asDBMText = CreateFrame("Frame", nil, UIParent) --[[@as asDBMTextFrame]];
     local textframe = ns.asDBMText;
 
     textframe:SetFrameStrata("LOW");
@@ -149,8 +163,9 @@ local function check_list()
                 end
 
                 if ns.options.ShowRole then
-                    C_EncounterTimeline.SetEventIconTextures(id,
-                        Constants.EncounterTimelineIconMasks.EncounterTimelineAllIcons, button.icons);
+                    local allIcons = Constants.EncounterTimelineIconMasks.EncounterTimelineAllIcons;
+                    ---@cast allIcons Enum.EncounterEventIconmask
+                    C_EncounterTimeline.SetEventIconTextures(id, allIcons, button.icons);
                 end
 
                 if state == 0 and remain > 0 and (textinfo.remain == nil or textinfo.remain > remain) then
@@ -188,8 +203,9 @@ local function update_text()
         if remain > 0 and remain < ns.options.MinTimetoShow and textinfo.name and textinfo.icon then
             textframe.text:SetText(string.format("|T" .. textinfo.icon .. ":0|t %s %.1f", textinfo.name, remain));
             if ns.options.ShowRole then
-                C_EncounterTimeline.SetEventIconTextures(textinfo.eventid,
-                    Constants.EncounterTimelineIconMasks.EncounterTimelineAllIcons, textframe.icons);
+                local allIcons = Constants.EncounterTimelineIconMasks.EncounterTimelineAllIcons;
+                ---@cast allIcons Enum.EncounterEventIconmask
+                C_EncounterTimeline.SetEventIconTextures(textinfo.eventid, allIcons, textframe.icons);
             end
 
             textframe:Show();

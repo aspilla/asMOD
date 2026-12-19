@@ -54,7 +54,12 @@ ns.options = CopyTable(Options_Default);
 ns.show_list = {};
 local tempoption = {};
 
-ns.buffpanel = CreateFrame("Frame")
+---@class ADFBuffPanel : Frame
+---@field bufflisttext? FontString
+---@field scrollframe? ScrollFrame
+---@field scrollchild? Frame
+
+ns.buffpanel = CreateFrame("Frame") --[[@as ADFBuffPanel]]
 
 local function get_spellinfo(spellid)
     if not spellid then

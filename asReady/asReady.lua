@@ -197,6 +197,7 @@ local function setup_bar()
 
     if not remainbar:GetScript("OnEnter") then
         remainbar:SetScript("OnEnter", function(self)
+            ---@cast self Frame|{ castspellid?: number }
             if self.castspellid then
                 GameTooltip_SetDefaultAnchor(GameTooltip, self);
                 GameTooltip:SetSpellByID(self.castspellid);

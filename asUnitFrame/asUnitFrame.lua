@@ -750,6 +750,7 @@ local function create_unitframe(frame, unit, x, y, width, height, powerbarwidth,
 
     if not frame.castbar:GetScript("OnEnter") then
         frame.castbar:SetScript("OnEnter", function(self)
+            ---@cast self Frame|{ castspellid?: number }
             if self.castspellid then
                 GameTooltip_SetDefaultAnchor(GameTooltip, self);
                 GameTooltip:SetSpellByID(self.castspellid);

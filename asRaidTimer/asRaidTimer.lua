@@ -1,5 +1,22 @@
 ﻿local _, ns = ...;
 
+---@class asRaidTimerFrameTemplate : Button
+---@field icon Texture
+---@field border Texture
+---@field cooltext FontString
+---@field text FontString
+---@field icons Texture[]
+
+---@class asRaidTimerFrame : Frame
+---@field buttons (Button|asRaidTimerFrameTemplate)[]
+
+---@class asRaidTextFrame : Frame
+---@field text FontString
+---@field icons Texture[]
+
+---@class asRaidListFrame : Frame
+---@field texts FontString[]
+
 local configs = {
     font = STANDARD_TEXT_FONT,
     coolfontsize = 15,
@@ -32,7 +49,7 @@ end
 local function setupUI()
     ns.setup_option();
 
-    ns.timerframe = CreateFrame("Frame", nil, UIParent);
+    ns.timerframe = CreateFrame("Frame", nil, UIParent) --[[@as asRaidTimerFrame]];
     local timerframe = ns.timerframe;
     timerframe:SetFrameStrata("LOW");
     timerframe:SetPoint("CENTER", UIParent, "CENTER", configs.xpoint, configs.ypoint)
@@ -78,7 +95,7 @@ local function setupUI()
     end
 
 
-    ns.textframe = CreateFrame("Frame", nil, UIParent);
+    ns.textframe = CreateFrame("Frame", nil, UIParent) --[[@as asRaidTextFrame]];
     local textframe = ns.textframe;
 
     textframe:SetFrameStrata("LOW");
@@ -98,7 +115,7 @@ local function setupUI()
         libasConfig.load_position(textframe, "asRaidTimer(Text)", ARTI_Positions2);
     end
 
-    ns.listframe = CreateFrame("Frame", nil, UIParent);
+    ns.listframe = CreateFrame("Frame", nil, UIParent) --[[@as asRaidListFrame]];
     local listframe = ns.listframe;
 
     listframe:SetFrameStrata("LOW");
