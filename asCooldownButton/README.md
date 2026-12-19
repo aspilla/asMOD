@@ -10,7 +10,7 @@ Displays cooldowns for trinkets, racial abilities, defensive spells, healthstone
 - **Combat Potion Cooldown Display (Left)**: Displays the cooldown for major combat potions.
 - **Survival Potion Cooldown Display (Left)**: Displays the cooldown for major survival potions.
 - **Healthstone Cooldown/Count Display (Left)**: Only displayed when a Healthstone is in your inventory.
-- **Skill Cooldown Tracking (Right)**: Designed to track specific skills, Defensive or utility skills registered.
+- **Skill Cooldown Tracking (Right)**: Designed to track specific defensive or utility skills registered per specialization.
 
 ## Configuration
 
@@ -27,7 +27,7 @@ Displays cooldowns for trinkets, racial abilities, defensive spells, healthstone
   - Display hotkey (Default: On)
 -  `/reload` is required after changing sizes.
 
-- You can register skills for cooldown tracking via `ESC` > `Options` > `AddOns` > `asCooldownButton` > `Defensive Spell List`.
+- You can register skills for cooldown tracking via `ESC` > `Options` > `AddOns` > `asCooldownButton` > `Defensive Spell List`. (Managed independently per specialization.)
 - To find the `Spell ID`, using an additional addon like ID Tip is recommended.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/51H0QW8MXyY?si=04JGGrTUrJJo6jzj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -55,7 +55,7 @@ Displays cooldowns for trinkets, racial abilities, defensive spells, healthstone
 - **전투 물약 쿨 표시(좌측)** : 대표 물약 쿨만 표시
 - **생존 물약 쿨 표시(좌측)** : 대표 물약 쿨만 표시
 - **생석 쿨/사용 가능 개수 표시(좌측)** : 생석을 지니고 있을때만 표시
-- **생존기 쿨 추적 (우측)** : 직업 필수 생존기 추적 
+- **생존기 쿨 추적 (우측)** : 전문화(특성)별로 등록된 생존기/유틸기 추적
 
 ## 설정
 
@@ -72,7 +72,7 @@ Displays cooldowns for trinkets, racial abilities, defensive spells, healthstone
   - 단축키 표시 여부 (기본 On)
 
 - 크기 변경후 `/reload` 필요
-- `ESC` > `설정` > `애드온` > `asCooldownButton` > `생존기 스킬 목록` 에서 쿨 추적할 스킬 등록 가능
+- `ESC` > `설정` > `애드온` > `asCooldownButton` > `생존기 스킬 목록` 에서 쿨 추적할 스킬 등록 가능 (전문화별로 독립 관리)
 - `스킬 번호(Spell ID)` 확인이 필요하여 ID Tip등 추가 애드온 사용
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/51H0QW8MXyY?si=04JGGrTUrJJo6jzj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
