@@ -11,11 +11,52 @@
 ---@field IterateLibraries fun(self: LibStub): fun(): string, table
 LibStub = {}
 
+-- Standard WoW font path globals
+---@type string
+STANDARD_TEXT_FONT = ""
+---@type string
+UNIT_NAME_FONT = ""
+---@type string
+DAMAGE_TEXT_FONT = ""
+
+-- Standard Blizzard frames & legacy compatibility globals
+---@type Frame|any
+TargetFrameToT = {}
+
+---@type (fun(panel: Frame))?
+InterfaceOptions_AddCategory = nil
+
 -- WoW 12.2.0 SecretTag global API
 ---@param value any
 ---@param tag any
 ---@return boolean
 function hassecrettag(value, tag) end
+
+-- WoW 12.2.0 AuraContainer enums (Blizzard_AuraContainerShared.lua)
+---@enum AuraContainerSortMethod
+AuraContainerSortMethod = {
+    Default = 0,
+    BigDefensive = 1,
+    UnitFrameDebuff = 2,
+    ImportantOnly = 3,
+    Expiration = 4,
+    ExpirationOnly = 5,
+    Name = 6,
+    NameOnly = 7,
+    AuraInstanceIDOnly = 8,
+}
+
+---@enum AuraContainerSortDirection
+AuraContainerSortDirection = {
+    Normal = 0,
+    Reverse = 1,
+}
+
+---@enum CustomAuraContainerAuraProcessingPolicy
+CustomAuraContainerAuraProcessingPolicy = {
+    None = 0,
+    ProcessAura = 1,
+}
 
 -- GameTooltip methods (handled via TooltipDataProcessor in Retail)
 ---@class GameTooltip
