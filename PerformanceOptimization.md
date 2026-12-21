@@ -12,7 +12,7 @@
 - Set **Important** CPU-heavy items to Off; keep others at High/Optimal settings (lower-spec systems may need further compromises).
 - **Vertical Sync:** Disabled (Use FSR/FreeSync instead)
 - **Anti-Aliasing (Important):** Image-based, CMAA or CMAA2 (Good quality-to-performance ratio)
-- **Shadow Quality:** High (Good quality-to-performance ratio; lower for better performance)
+- **Shadow Quality:** Good (Good quality-to-performance ratio; lower for better performance)
 - **Liquid Detail:** Good (Considers visual quality; lower for better performance)
 - **Particle Density:** High (Considers visual quality; lower for better performance)
 - **SSAO:** Good (Considers visual quality; lower for better performance)
@@ -75,7 +75,7 @@
 * CPU 사용을 하는 **중요** 항목은 끔, 나머지는 최대/최적 설정 (사양이 낮은 경우 끔 항목 외 타협 필요)
 * 수직 동기화 : 끔 (FSR 사용)
 * **계단 현상 방지 (중요)** : 이미지 기반, CMAA or CMAA2 (품질 대비 성능이 좋음)
-* 그림자 품질 : 높음 (품질 대비 성능이 좋음, 낮추면 효과 증가)
+* 그림자 품질 : 좋음 (품질 대비 성능이 좋음, 낮추면 효과 증가)
 * 액체 세부묘사 : 좋음 (품질 고려, 낮추면 효과 증가)
 * 입자 밀도 : 높음 (풀질 고려, 낮추면 효과 증가)
 * SSAO : 좋음 (품질 고려, 낮추면 효과 증가)
