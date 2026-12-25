@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261225 Update
+
+### asPremadeGroupsFilter
+- Fixed a Lua error when a group member's specialization or role information is missing (`nil`) in Raid/Dungeon Finder.
+
 ## 261219 Update
 
 ### asCooldownButton

@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261225 Update
+
+### asPremadeGroupsFilter
+- 공격대/던전 찾기 목록에서 파티원의 전문화 또는 역할 정보가 없는 경우(`nil`) 발생하던 Lua 오류 수정
+
 ## 261219 Update
 
 ### asCooldownButton

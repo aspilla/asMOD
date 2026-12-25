@@ -135,7 +135,7 @@ local function update_searchentry(entry, ...)
 
         for i = 1, numMembers do
             local role, class, classLocalized, specLocalized, isLeader = getmemberinfo(resultID, i);
-            local orderIndex = get_index(LFG_LIST_GROUP_DATA_ROLE_ORDER, role);
+            local orderIndex = get_index(LFG_LIST_GROUP_DATA_ROLE_ORDER, role) or 99;
             table.insert(orderIndexes, { orderIndex, class, specLocalized, role, isLeader });
         end
 
@@ -235,7 +235,7 @@ local function update_searchentry(entry, ...)
 
         for i = 1, numMembers do
             local role, class, classLocalized, specLocalized, isLeader = getmemberinfo(resultID, i);
-            local isrange = rangedspecs[class .. specLocalized];
+            local isrange = class and specLocalized and rangedspecs[class .. specLocalized];
 
             if isrange then
                 role = "RANGER";
