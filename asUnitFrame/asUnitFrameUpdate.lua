@@ -203,11 +203,9 @@ end
 
 function ns.update_unitframe_other(frame)
     local unit = frame.unit;
-    local showplayermana = false;
 
     if frame.isplayerframe then
         unit = ns.unit_player;
-        showplayermana = (unit ~= "player");
     elseif frame.ispetframe then
         unit = ns.unit_pet;
     end
@@ -254,18 +252,18 @@ function ns.update_unitframe_other(frame)
         end
 
         if frame.isplayerframe then
-            if powerType > 0 or (ASPowerBarInfo and ASPowerBarInfo.nomana) then
+            if unit ~= "player" then
+                frame.powerbar:Show();
+            elseif powerType > 0 or (ASPowerBarInfo and ASPowerBarInfo.nomana) then
                 local manavalue = UnitPower(unit, 0);
                 local manaMax = UnitPowerMax(unit, 0);
 
-                if manaMax > 0 then
+                if not issecretvalue(manaMax) and manaMax > 0 then
                     frame.powerbar:SetMinMaxValues(0, manaMax)
                     frame.powerbar:SetValue(manavalue, Enum.StatusBarInterpolation.ExponentialEaseOut);
                     frame.powerbar.value:SetText(manavalue)
                     powerColor = PowerBarColor[0]
                     frame.powerbar:SetStatusBarColor(powerColor.r, powerColor.g, powerColor.b)
-                    frame.powerbar:Show();
-                elseif showplayermana then
                     frame.powerbar:Show();
                 else
                     frame.powerbar:Hide();

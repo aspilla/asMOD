@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261227 Update
+
+### asUnitFrame
+- 차량 탑승 등으로 플레이어 프레임이 `playerpet` 유닛을 표시할 때 secret 값인 `UnitPowerMax` 비교로 발생하던 Lua 오류 수정
+
 ## 261225 Update
 
 ### asPremadeGroupsFilter

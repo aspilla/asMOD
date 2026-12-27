@@ -2,6 +2,11 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261227 Update
+
+### asUnitFrame
+- Fixed a Lua error caused by comparing secret `UnitPowerMax` values when displaying the vehicle unit (`playerpet`) on the player frame.
+
 ## 261225 Update
 
 ### asPremadeGroupsFilter
