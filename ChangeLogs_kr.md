@@ -2,6 +2,13 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261228 Update
+
+### asFixCombatText
+- 한밤(Midnight: 12.1.7 / 12.2.0)에 맞추어 기본 전투 텍스트 후킹 없이 `UNIT_COMBAT` 이벤트 기반 독립 애드온으로 신규 개편
+- `OnUpdate` 없이 와우 기본 UI `AnimationGroup`을 사용한 상향 스크롤/페이드아웃/치명타 팝업 애니메이션 및 최대 10개 텍스트 풀 적용
+- `ShowHeal`(받은 치유량 표시, 기본 Off), 폰트/크기/스크롤 높이/큰 숫자 축약 옵션, `/asConfig` 위치 이동, 로딩 시 기본 전투 텍스트 활성화 안내 추가
+
 ## 261227 Update
 
 ### asUnitFrame

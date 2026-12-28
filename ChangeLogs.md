@@ -2,6 +2,13 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261228 Update
+
+### asFixCombatText
+- Rebuilt for Midnight (12.1.7 / 12.2.0) as an event-based (`UNIT_COMBAT`) addon without hooking the default Blizzard Combat Text UI.
+- Uses WoW native `AnimationGroup` (zero `OnUpdate` overhead) with upward scrolling, anti-overlap spacing, and a fixed pool of up to 10 texts.
+- Added `ShowHeal` option (default: Off), font/size/scroll height/number abbreviation options, `/asConfig` positioning, and a startup notice when default Floating Combat Text is enabled.
+
 ## 261227 Update
 
 ### asUnitFrame

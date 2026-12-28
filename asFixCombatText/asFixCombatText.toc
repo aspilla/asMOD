@@ -1,0 +1,13 @@
+﻿## Interface: 120107, 120200
+## Author: |cffff3399Aspilla|r [Azshara - KR]
+## Title: |cffff3399as|rFixCombatText
+## Notes: Displays incoming damage as upward scrolling floating combat text.
+## Notes-koKR: 플레이어가 받는 피해를 위로 스크롤되는 전투 텍스트로 표시
+## Version: 261228
+## SavedVariablesPerCharacter: AFCT_Options, AFCT_Position
+## IconTexture: Interface\Icons\Inv_10_inscription3_darkmoondeckbox_black.blp
+## Category: asMOD
+Libs\LibStub\LibStub.lua
+Libs\LibasConfig\LibasConfig.lua
+asFixCombatTextOption.lua
+asFixCombatText.lua
