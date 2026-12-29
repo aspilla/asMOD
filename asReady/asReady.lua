@@ -28,13 +28,13 @@ local function insert_interrupt(interruptedby, unit, spellid)
                 local duration = C_DurationUtil.CreateDuration();
                 local start = GetTime()
                 duration:SetTimeFromStart(start, ns.options.MaxTime);
-                local spellinfo = C_Spell.GetSpellInfo(spellid);
-                if spellinfo then
+                local icon = C_Spell.GetSpellTexture(spellid);
+                if icon then
                     table.insert(interrupt_infos, 1, {
                         start = start,
                         raidicon = GetRaidTargetIndex(unit),
                         spellid = spellid,
-                        icon = spellinfo.iconID,
+                        icon = icon,
                         color = color,
                         unitname =
                             unitname,

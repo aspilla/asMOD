@@ -161,6 +161,19 @@ local function hide_castbar(castbar)
 end
 
 
+local function eval_targeted_alpha(istargeted)
+    if not issecretvalue(istargeted) then
+        return istargeted and 1 or 0;
+    end
+    if hasallsecretcaps and Enum.SecretCapability and Enum.SecretCapability.Toggle then
+        if hasallsecretcaps(istargeted, Enum.SecretCapability.Toggle) then
+            return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+        end
+        return 0;
+    end
+    return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+end
+
 local function show_raidicon(unit, markframe)
     local raidicon = GetRaidTargetIndex(unit);
     if raidicon then
@@ -272,7 +285,7 @@ local function check_casting(castbar, event, interuptedby, complete)
             castbar.important:SetAlpha(alpha);
 
             local istargeted = UnitIsUnit(unit .. "target", "player");
-            alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+            alpha = eval_targeted_alpha(istargeted);
             castbar.targetedindi:SetAlpha(alpha);
 
             alpha = C_CurveUtil.EvaluateColorValueFromBoolean(notInterruptible, 1, 0);

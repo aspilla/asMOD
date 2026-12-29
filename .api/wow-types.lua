@@ -26,11 +26,26 @@ TargetFrameToT = {}
 ---@type (fun(panel: Frame))?
 InterfaceOptions_AddCategory = nil
 
--- WoW 12.2.0 SecretTag global API
+-- WoW 12.2.0 SecretTag / SecretCapability global APIs
 ---@param value any
 ---@param tag any
 ---@return boolean
 function hassecrettag(value, tag) end
+
+---@param value any
+---@param caps integer
+---@return boolean
+function hasallsecretcaps(value, caps) end
+
+---@param value any
+---@param caps integer
+---@return boolean
+function hasanysecretcaps(value, caps) end
+
+---@param caps integer
+---@param ... any
+---@return any ...
+function secretwrapwithcaps(caps, ...) end
 
 -- WoW 12.2.0 AuraContainer enums (Blizzard_AuraContainerShared.lua)
 ---@enum AuraContainerSortMethod

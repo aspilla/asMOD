@@ -168,12 +168,11 @@ local timer = nil;
 main_frame:SetScript("OnEvent", on_event);
 
 function ns.setup_spell(spellid)
-    if is1220 then
-        return;
-    end
-
     if spellid and ns.options.ShowClassResource then
         if spellid == 228477 then
+            if is1220 then
+                return;
+            end
             ns.setup_max_spell(6);
             ns.combocountbar:SetMinMaxValues(0, 6);
             ns.combocountbar:SetStatusBarColor(ns.classcolor.r, ns.classcolor.g, ns.classcolor.b);

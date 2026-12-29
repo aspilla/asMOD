@@ -113,11 +113,16 @@ local function show_interruptspell(frame, spellid, alpha, unit)
     end
 
     local durationobj = C_Spell.GetSpellCooldownDuration(spellid);
+    local cd = C_Spell.GetSpellCooldown(spellid)
     if not durationobj then
         return;
     end
     set_cooldownframe(frame.cooldown, durationobj, true);
-    frame.icon_desaturated:SetAlpha(durationobj:EvaluateRemainingDuration(coolcurve));
+    if cd and cd.isActive and not cd.isOnGCD then
+        frame.icon_desaturated:SetAlpha(1);
+    else
+        frame.icon_desaturated:SetAlpha(0);
+    end
 
     frame:SetAlpha(alpha);
     frame:Show();

@@ -52,6 +52,19 @@ local function check_casting(unit)
 end
 
 
+local function eval_targeted_alpha(istargeted)
+    if not issecretvalue(istargeted) then
+        return istargeted and 1 or 0;
+    end
+    if hasallsecretcaps and Enum.SecretCapability and Enum.SecretCapability.Toggle then
+        if hasallsecretcaps(istargeted, Enum.SecretCapability.Toggle) then
+            return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+        end
+        return 0;
+    end
+    return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+end
+
 local function show_castings()
     local currshow = 1;
 
@@ -72,7 +85,7 @@ local function show_castings()
         button.important:SetAlpha(alpha);
 
         local istargeted = UnitIsUnit(unit .. "target", "player");
-        alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+        alpha = eval_targeted_alpha(istargeted);
         button:SetAlpha(alpha);
 
         if helper then

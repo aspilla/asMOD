@@ -178,19 +178,7 @@ local function check_reposition()
     update_bar_visibility(ns.versbar, ns.options.showVer);
 end
 
-local function can_set_bar_value(value)
-    if not issecretvalue(value) then
-        return true;
-    end
-
-    if hassecrettag and Enum.SecretTag and Enum.SecretTag.Quantity then
-        return hassecrettag(value, Enum.SecretTag.Quantity);
-    end
-
-    return not is1220;
-end
-
-local function update_bar(bar, value, minvalue, formatString)
+local function update_bar(bar, value, minvalue, formatString, nosetsecret)
     local max = 100;
     minvalue = minvalue or 0;
 
@@ -200,10 +188,10 @@ local function update_bar(bar, value, minvalue, formatString)
 
     if bar and bar.text then
         bar:SetMinMaxValues(0, max);
-        if can_set_bar_value(value) then
-            bar:SetValue(value, Enum.StatusBarInterpolation.ExponentialEaseOut);
-        else
+        if nosetsecret and issecretvalue(value) then
             bar:SetValue(minvalue, Enum.StatusBarInterpolation.ExponentialEaseOut);
+        else
+            bar:SetValue(value, Enum.StatusBarInterpolation.ExponentialEaseOut);
         end
         bar.text:SetText(string.format(formatString, value));
 
@@ -226,7 +214,7 @@ local function update_stats()
 
     if ns.options.showPrimary then
         local min = gvalues.minstats.stat or 0;
-        update_bar(ns.primarybar, pristat, min, "%d");
+        update_bar(ns.primarybar, pristat, min, "%d", is1220);
     end
 end
 

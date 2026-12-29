@@ -207,6 +207,20 @@ local targetedtexts = {};
 
 targetedtexts[1] = CreateAtlasMarkup("QuestLegendary", 16, 16, 0, 0, 255, 0, 0);
 targetedtexts[2] = CreateAtlasMarkup("QuestLegendary", 16, 16, 0, 0);
+
+local function eval_targeted_alpha(istargeted)
+    if not issecretvalue(istargeted) then
+        return istargeted and 1 or 0;
+    end
+    if hasallsecretcaps and Enum.SecretCapability and Enum.SecretCapability.Toggle then
+        if hasallsecretcaps(istargeted, Enum.SecretCapability.Toggle) then
+            return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+        end
+        return 0;
+    end
+    return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+end
+
 function ns.update_targeted(asframe)
     if not ns.options.ShowTargeted then
         return;
@@ -222,14 +236,12 @@ function ns.update_targeted(asframe)
     if not ns.istanker then
         if C_CurveUtil and C_CurveUtil.EvaluateColorValueFromBoolean then
             local istargeted = UnitIsUnit(asframe.unit .. "target", "player");
-            local alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-            asframe.targetedindi:SetAlpha(alpha);
+            asframe.targetedindi:SetAlpha(eval_targeted_alpha(istargeted));
         end
     elseif asframe.casticon:IsShown() then
         if C_CurveUtil and C_CurveUtil.EvaluateColorValueFromBoolean then
             local istargeted = UnitIsUnit(asframe.unit .. "target", "player");
-            local alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-            asframe.targetedindi:SetAlpha(alpha);
+            asframe.targetedindi:SetAlpha(eval_targeted_alpha(istargeted));
         end
     else
         asframe.targetedindi:SetAlpha(0);

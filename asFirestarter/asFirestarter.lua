@@ -24,7 +24,7 @@ local function on_update()
 
         if curve then
             if UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target") then
-                local alpha = UnitHealthPercent("target", true, curve);
+                local _, _, _, alpha = UnitHealthPercent("target", true, curve):GetRGBA();
 
                 button:Show();
                 button:SetAlpha(alpha);
@@ -55,15 +55,15 @@ local function setup_button(spellid, currshow, percentage, high)
     button:Show();
 
     if high then
-        button.curve = C_CurveUtil.CreateCurve();
+        button.curve = C_CurveUtil.CreateColorCurve();
         button.curve:SetType(Enum.LuaCurveType.Step);
-        button.curve:AddPoint(percentage / 100, 1.0);
-        button.curve:AddPoint(0.0, 0.0);
+        button.curve:AddPoint(percentage / 100, CreateColor(1, 1, 1, 1));
+        button.curve:AddPoint(0.0, CreateColor(1, 1, 1, 0));
     else
-        button.curve = C_CurveUtil.CreateCurve();
+        button.curve = C_CurveUtil.CreateColorCurve();
         button.curve:SetType(Enum.LuaCurveType.Step);
-        button.curve:AddPoint(percentage / 100, 0.0);
-        button.curve:AddPoint(0.0, 1.0);
+        button.curve:AddPoint(percentage / 100, CreateColor(1, 1, 1, 0));
+        button.curve:AddPoint(0.0, CreateColor(1, 1, 1, 1));
     end
 
     return currshow + 1;
