@@ -2,6 +2,18 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261230 Update
+
+### 12.2.0 패치 대응
+- **asCastingAlert**: 12.2.0 이상에서 플레이어 대상 시전 판별(`UnitIsUnit`)이 불가능해짐에 따라 애드온 동작을 비활성화하고, 쿨다운 흑백 처리를 `cd.isActive` / `cd.isOnGCD` 기반으로 변경
+- **asNamePlates, asDBMCastingAlert, asTargetCastBar**: 12.2.0 이상에서 `SecretCapability` 오류 방지 및 CPU 사용률 절감을 위해 플레이어 대상 지시자(`targetedindi`) 갱신 비활성화
+- **asInterruptHelper**: `SetAlpha`의 `Color` capability 제한에 대응해 쿨다운 흑백 처리를 `cd.isActive` / `cd.isOnGCD` 기반으로 변경
+- **asFirestarter**: `SetAlpha`의 `Color` capability 요구에 맞추어 대상 체력 곡선을 `CreateCurve`에서 `CreateColorCurve`(`:GetRGBA()`)로 변경
+- **asReady**: 차단된 주문 아이콘 조회를 `C_Spell.GetSpellInfo`에서 `Asset` capability가 보장되는 `C_Spell.GetSpellTexture`로 변경
+- **asInformation**: 12.2.0 이상에서 2차 능력치(치명·가속·특화·유연) 바는 정상 갱신하고, 주 능력치(`UnitStat`)만 비밀 값일 때 안전하게 우회 처리
+- **asPowerBar**: 12.2.0 이상에서 충전 기반 스킬 바(`GetSpellCharges`)를 복구하고, 복수 악마사냥꾼 영혼 베기(`228477`, `GetSpellCastCount`)만 비활성화 유지
+- **asCombatInfo**: 최신 12.2.0 PTR의 `CooldownViewer` 접근 제한 제거에 따라 기존 전체 기능 복원
+
 ## 261229 Update
 
 ### asFixCombatText

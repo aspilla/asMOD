@@ -2,6 +2,18 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261230 Update
+
+### Patch 12.2.0 Support
+- **asCastingAlert**: Disabled the addon in 12.2.0+ because player spell-target detection (`UnitIsUnit` on compound tokens) can no longer be evaluated via `EvaluateColorValueFromBoolean`. Updated cooldown desaturation to use `cd.isActive` / `cd.isOnGCD`.
+- **asNamePlates, asDBMCastingAlert, asTargetCastBar**: Disabled targeted-by-enemy indicator (`targetedindi`) updates in 12.2.0+ to avoid `SecretCapability` errors and reduce CPU usage.
+- **asInterruptHelper**: Updated cooldown icon desaturation to use `cd.isActive` / `cd.isOnGCD` instead of passing a scalar curve result to `SetAlpha`.
+- **asFirestarter**: Switched target health alpha curve from `CreateCurve` to `CreateColorCurve` (`:GetRGBA()`) to satisfy the `Color` capability requirement of `SetAlpha`.
+- **asReady**: Switched interrupted spell icon lookup from `C_Spell.GetSpellInfo` to `C_Spell.GetSpellTexture` so secret spell IDs carry the `Asset` capability for `SetTexture`.
+- **asInformation**: In 12.2.0+, kept primary stat (`UnitStat`) bar updates safe when secret while allowing secondary stat bars (Crit/Haste/Mastery/Versatility) to update normally.
+- **asPowerBar**: Re-enabled charge-based spell bars (`GetSpellCharges`) in 12.2.0+ while keeping Vengeance Demon Hunter Soul Cleave (`228477`, `GetSpellCastCount`) disabled.
+- **asCombatInfo**: Restored full functionality in 12.2.0+ following Blizzard's removal of `CooldownViewer` XML access restrictions.
+
 ## 261229 Update
 
 ### asFixCombatText
