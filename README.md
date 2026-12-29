@@ -18,9 +18,9 @@ If you prefer customizing addons to suit your specific preferences, I recommend 
 
 ## asMOD Play Video (asMOD Design mode, Default)
 
-![sample](https://media.forgecdn.net/attachments/2138/305/asmod_dd-jpg.jpg)
+![sample](https://media.forgecdn.net/attachments/2544/748/asmod_party-jpg.jpg)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/zToOamGhcGw?si=060q9fmaJ_a0lOQI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ymRiRJqpnZI?si=N0hjihSTMz53ibWZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ![sample](https://media.forgecdn.net/attachments/2229/301/ie-c-ioi2-2026-11-18-195837-jpg.jpg)
 
@@ -298,9 +298,9 @@ asMOD는 직접 만든 월드 오브 워크래프트 애드온들을 모음
 
 ## asMOD 사용 영상 (asMOD 디자인 설정, 기본)
 
-![sample](https://media.forgecdn.net/attachments/2138/305/asmod_dd-jpg.jpg)
+![sample](https://media.forgecdn.net/attachments/2544/748/asmod_party-jpg.jpg)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/zToOamGhcGw?si=060q9fmaJ_a0lOQI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ymRiRJqpnZI?si=N0hjihSTMz53ibWZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ![sample](https://media.forgecdn.net/attachments/2229/301/ie-c-ioi2-2026-11-18-195837-jpg.jpg)
 
