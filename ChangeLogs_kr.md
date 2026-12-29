@@ -2,6 +2,12 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 261229 Update
+
+### asFixCombatText
+- `ABSORB`, `BLOCK`, `RESIST` 발생 시 기본 UI 문자열로 `-<값> - <흡수/방패 막기/저항>` 표시 지원 추가
+- 프레임 계층(`SetFrameStrata`)을 `LOW`로 변경
+
 ## 261228 Update
 
 ### asFixCombatText

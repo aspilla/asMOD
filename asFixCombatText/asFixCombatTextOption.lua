@@ -1,6 +1,6 @@
 local _, ns = ...;
 
-local Options_Default = {
+local options_default = {
     Version = 261228,
     FontSize = 14,
     Font = 1,
@@ -9,7 +9,7 @@ local Options_Default = {
     ShowHeal = false,
 };
 
-local Option_Order = {
+local option_order = {
     "FontSize",
     "Font",
     "ScrollHeight",
@@ -17,7 +17,7 @@ local Option_Order = {
     "ShowHeal",
 };
 
-local L = {
+local locale_text = {
     FontSize = "Font Size",
     Font = "Font",
     ScrollHeight = "Scroll Height",
@@ -26,7 +26,7 @@ local L = {
 };
 
 if GetLocale() == "koKR" then
-    L = {
+    locale_text = {
         FontSize = "폰트 크기",
         Font = "폰트",
         ScrollHeight = "스크롤 높이",
@@ -35,11 +35,11 @@ if GetLocale() == "koKR" then
     };
 end
 
-ns.options = CopyTable(Options_Default);
+ns.options = CopyTable(options_default);
 local tempoption = {};
 
 function ns.setup_option()
-    local function OnSettingChanged(_, setting, value)
+    local function on_setting_changed(_, setting, value)
         local cvar_name = setting:GetVariable();
         local variable_start_index = string.find(cvar_name, "_") + 1;
         local variable = string.sub(cvar_name, variable_start_index);
@@ -59,31 +59,31 @@ function ns.setup_option()
         return;
     end
 
-    if AFCT_Options == nil or Options_Default.Version ~= AFCT_Options.Version then
-        AFCT_Options = CopyTable(Options_Default);
+    if AFCT_Options == nil or options_default.Version ~= AFCT_Options.Version then
+        AFCT_Options = CopyTable(options_default);
     end
 
     if AFCT_Position == nil then
         AFCT_Position = {};
     end
 
-    for variable, defaultValue in pairs(Options_Default) do
+    for variable, default_value in pairs(options_default) do
         if AFCT_Options[variable] == nil then
-            AFCT_Options[variable] = defaultValue;
+            AFCT_Options[variable] = default_value;
         end
     end
 
     ns.options = CopyTable(AFCT_Options);
 
-    for _, variable in ipairs(Option_Order) do
+    for _, variable in ipairs(option_order) do
         local cvar_name = "asFixCombatText_" .. variable;
         local tooltip = "";
-        local defaultValue = Options_Default[variable];
-        local currentValue = AFCT_Options[variable];
-        local label = L[variable] or variable;
+        local default_value = options_default[variable];
+        local current_value = AFCT_Options[variable];
+        local label = locale_text[variable] or variable;
 
         if variable == "Font" then
-            local function GetOptions()
+            local function get_options()
                 local container = Settings.CreateControlTextContainer();
                 container:Add(1, "STANDARD_TEXT_FONT");
                 container:Add(2, "UNIT_NAME_FONT");
@@ -92,32 +92,32 @@ function ns.setup_option()
             end
 
             local setting = Settings.RegisterAddOnSetting(category, cvar_name, variable, tempoption,
-                type(defaultValue), label, defaultValue);
-            Settings.CreateDropdown(category, setting, GetOptions, tooltip);
-            Settings.SetValue(cvar_name, currentValue);
-            Settings.SetOnValueChangedCallback(cvar_name, OnSettingChanged);
+                type(default_value), label, default_value);
+            Settings.CreateDropdown(category, setting, get_options, tooltip);
+            Settings.SetValue(cvar_name, current_value);
+            Settings.SetOnValueChangedCallback(cvar_name, on_setting_changed);
         elseif variable == "FontSize" then
             local setting = Settings.RegisterAddOnSetting(category, cvar_name, variable, tempoption,
-                type(defaultValue), label, defaultValue);
+                type(default_value), label, default_value);
             local options = Settings.CreateSliderOptions(8, 40, 1);
             options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right);
             Settings.CreateSlider(category, setting, options, tooltip);
-            Settings.SetValue(cvar_name, currentValue);
-            Settings.SetOnValueChangedCallback(cvar_name, OnSettingChanged);
+            Settings.SetValue(cvar_name, current_value);
+            Settings.SetOnValueChangedCallback(cvar_name, on_setting_changed);
         elseif variable == "ScrollHeight" then
             local setting = Settings.RegisterAddOnSetting(category, cvar_name, variable, tempoption,
-                type(defaultValue), label, defaultValue);
+                type(default_value), label, default_value);
             local options = Settings.CreateSliderOptions(100, 400, 10);
             options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right);
             Settings.CreateSlider(category, setting, options, tooltip);
-            Settings.SetValue(cvar_name, currentValue);
-            Settings.SetOnValueChangedCallback(cvar_name, OnSettingChanged);
+            Settings.SetValue(cvar_name, current_value);
+            Settings.SetOnValueChangedCallback(cvar_name, on_setting_changed);
         else
             local setting = Settings.RegisterAddOnSetting(category, cvar_name, variable, tempoption,
-                type(defaultValue), label, defaultValue);
+                type(default_value), label, default_value);
             Settings.CreateCheckboxWithOptions(category, setting, nil, tooltip);
-            Settings.SetValue(cvar_name, currentValue);
-            Settings.SetOnValueChangedCallback(cvar_name, OnSettingChanged);
+            Settings.SetValue(cvar_name, current_value);
+            Settings.SetOnValueChangedCallback(cvar_name, on_setting_changed);
         end
     end
 

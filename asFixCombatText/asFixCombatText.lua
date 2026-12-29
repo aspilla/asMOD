@@ -21,23 +21,25 @@ local configs = {
         [2] = UNIT_NAME_FONT,
         [3] = DAMAGE_TEXT_FONT,
     },
+    ignored_wound_flags = {
+        IMMUNE = true,
+        MISS = true,
+        DODGE = true,
+        PARRY = true,
+        EVADE = true,
+        DEFLECT = true,
+        REFLECT = true,
+    },
+    defense_labels = {
+        ABSORB = COMBAT_TEXT_ABSORB or ABSORB or "Absorb",
+        BLOCK = COMBAT_TEXT_BLOCK or BLOCK or "Block",
+        RESIST = COMBAT_TEXT_RESIST or RESIST or "Resist",
+        BLOCK_REDUCED = COMBAT_TEXT_BLOCK or BLOCK or "Block",
+    },
 };
 
-local MASK_PHYSICAL = (Enum and Enum.Damageclass and Enum.Damageclass.MaskPhysical) or 1;
+local mask_physical = (Enum and Enum.Damageclass and Enum.Damageclass.MaskPhysical) or 1;
 local issecretvalue = issecretvalue or function() return false; end;
-
-local IGNORED_WOUND_FLAGS = {
-    ABSORB = true,
-    BLOCK = true,
-    RESIST = true,
-    IMMUNE = true,
-    MISS = true,
-    DODGE = true,
-    PARRY = true,
-    EVADE = true,
-    DEFLECT = true,
-    REFLECT = true,
-};
 
 local main_frame = CreateFrame("Frame", "asFixCombatTextFrame", UIParent);
 local active_unit = "player";
@@ -54,13 +56,13 @@ local function release_item(item, active_index)
     end
 
     item.active = false;
-    item.startTime = 0;
-    item.baseY = 0;
-    item.travelHeight = 0;
-    item.isCrit = false;
+    item.start_time = 0;
+    item.base_y = 0;
+    item.travel_height = 0;
+    item.is_crit = false;
 
-    item.animGroup:Stop();
-    item.critGroup:Stop();
+    item.anim_group:Stop();
+    item.crit_group:Stop();
 
     local fs = item.fs;
     fs:Hide();
@@ -100,7 +102,7 @@ local function acquire_item()
     return nil;
 end
 
-local function add_combat_text(amount, is_heal, r, g, b, is_crit)
+local function add_combat_text(amount, is_heal, r, g, b, is_crit, suffix_label)
     local item = acquire_item();
     if not item then
         return;
@@ -115,52 +117,62 @@ local function add_combat_text(amount, is_heal, r, g, b, is_crit)
     local required_y = new_line_height;
     for i = #active_list, 1, -1 do
         local existing = active_list[i];
-        local progress = (now - existing.startTime) / configs.scrollduration;
+        local progress = (now - existing.start_time) / configs.scrollduration;
         if progress < 0 then
             progress = 0;
         elseif progress > 1 then
             progress = 1;
         end
-        local current_y = existing.baseY + (existing.travelHeight * progress);
+        local current_y = existing.base_y + (existing.travel_height * progress);
         if current_y < required_y then
             local push = required_y - current_y;
-            existing.baseY = existing.baseY + push;
-            existing.fs:SetPoint("BOTTOM", main_frame, "BOTTOM", 0, existing.baseY);
-            required_y = required_y + existing.lineHeight;
+            existing.base_y = existing.base_y + push;
+            existing.fs:SetPoint("BOTTOM", main_frame, "BOTTOM", 0, existing.base_y);
+            required_y = required_y + existing.line_height;
         else
             break;
         end
     end
 
-    local formatted;
-    if ns.options.AbbreviateNumber then
-        formatted = AbbreviateLargeNumbers(amount);
-    else
-        formatted = BreakUpLargeNumbers(amount);
-    end
-
     local fs = item.fs;
     fs:SetTextHeight(is_crit and (font_size + 2) or font_size);
     fs:SetTextColor(r, g, b, 1);
-    fs:SetFormattedText(is_heal and "+%s" or "-%s", formatted);
+
+    if suffix_label and not issecretvalue(amount) and (not amount or amount <= 0) then
+        fs:SetText(suffix_label);
+    else
+        local formatted;
+        if ns.options.AbbreviateNumber then
+            formatted = AbbreviateLargeNumbers(amount);
+        else
+            formatted = BreakUpLargeNumbers(amount);
+        end
+
+        if suffix_label then
+            fs:SetFormattedText("-%s - %s", formatted, suffix_label);
+        else
+            fs:SetFormattedText(is_heal and "+%s" or "-%s", formatted);
+        end
+    end
+
     fs:ClearAllPoints();
     fs:SetPoint("BOTTOM", main_frame, "BOTTOM", 0, 0);
     fs:SetAlpha(1);
     fs:Show();
 
     item.active = true;
-    item.startTime = now;
-    item.baseY = 0;
-    item.travelHeight = scroll_height;
-    item.isCrit = is_crit;
-    item.lineHeight = new_line_height;
+    item.start_time = now;
+    item.base_y = 0;
+    item.travel_height = scroll_height;
+    item.is_crit = is_crit;
+    item.line_height = new_line_height;
 
     table.insert(active_list, item);
 
     item.trans:SetOffset(0, scroll_height);
-    item.animGroup:Play();
+    item.anim_group:Play();
     if is_crit then
-        item.critGroup:Play();
+        item.crit_group:Play();
     end
 end
 
@@ -172,45 +184,51 @@ local function update_active_unit()
     end
 end
 
+local function get_damage_color(flag_text, school_mask)
+    if flag_text == "BLOCK" or flag_text == "BLOCK_REDUCED" then
+        return configs.blockdamagecolor;
+    elseif school_mask and school_mask ~= 0 and school_mask ~= mask_physical then
+        return configs.spelldamagecolor;
+    end
+    return configs.damagecolor;
+end
+
 local function on_event(self, event, ...)
     if event == "UNIT_COMBAT" then
-        local unitTarget, action, flagText, amount, schoolMask = ...;
-        if unitTarget ~= active_unit then
+        local unit_target, action, flag_text, amount, school_mask = ...;
+        if unit_target ~= active_unit then
             return;
         end
 
         if action == "WOUND" then
-            if flagText and IGNORED_WOUND_FLAGS[flagText] then
-                return;
-            end
-            if not issecretvalue(amount) and (not amount or amount <= 0) then
+            if flag_text and configs.ignored_wound_flags[flag_text] then
                 return;
             end
 
-            local is_crit = (flagText == "CRITICAL" or flagText == "CRUSHING");
-            local color;
-            if flagText == "BLOCK_REDUCED" then
-                color = configs.blockdamagecolor;
-            elseif schoolMask and schoolMask ~= 0 and schoolMask ~= MASK_PHYSICAL then
-                color = configs.spelldamagecolor;
-            else
-                color = configs.damagecolor;
+            local suffix_label = flag_text and configs.defense_labels[flag_text] or nil;
+            if not suffix_label and not issecretvalue(amount) and (not amount or amount <= 0) then
+                return;
             end
 
-            add_combat_text(amount, false, color[1], color[2], color[3], is_crit);
+            local is_crit = (flag_text == "CRITICAL" or flag_text == "CRUSHING");
+            local color = get_damage_color(flag_text, school_mask);
+            add_combat_text(amount, false, color[1], color[2], color[3], is_crit, suffix_label);
+        elseif configs.defense_labels[action] then
+            local color = get_damage_color(action, school_mask);
+            add_combat_text(amount, false, color[1], color[2], color[3], false, configs.defense_labels[action]);
         elseif action == "HEAL" and ns.options.ShowHeal then
             if not issecretvalue(amount) and (not amount or amount <= 0) then
                 return;
             end
 
-            local is_crit = (flagText == "CRITICAL");
+            local is_crit = (flag_text == "CRITICAL");
             local color = configs.healcolor;
             add_combat_text(amount, true, color[1], color[2], color[3], is_crit);
         end
     elseif event == "UNIT_ENTERED_VEHICLE" then
-        local unit, showVehicle = ...;
+        local unit, show_vehicle = ...;
         if unit == "player" then
-            active_unit = showVehicle and "vehicle" or "player";
+            active_unit = show_vehicle and "vehicle" or "player";
         end
     elseif event == "UNIT_EXITING_VEHICLE" or event == "UNIT_EXITED_VEHICLE" then
         local unit = ...;
@@ -234,8 +252,8 @@ function ns.update_options()
         if item and item.fs then
             item.fs:SetFont(font_path, font_size, configs.fontoutline);
             if item.active then
-                item.fs:SetTextHeight(item.isCrit and (font_size + 2) or font_size);
-                item.lineHeight = (item.isCrit and (font_size + 2) or font_size) + configs.linepadding;
+                item.fs:SetTextHeight(item.is_crit and (font_size + 2) or font_size);
+                item.line_height = (item.is_crit and (font_size + 2) or font_size) + configs.linepadding;
             end
         end
     end
@@ -266,7 +284,7 @@ end
 local function init()
     ns.setup_option();
 
-    main_frame:SetFrameStrata("MEDIUM");
+    main_frame:SetFrameStrata("LOW");
     main_frame:SetSize(configs.width, ns.options.ScrollHeight or 200);
     main_frame:SetPoint("CENTER", UIParent, "BOTTOM", configs.xpoint, configs.ypoint);
     main_frame:Show();
@@ -284,61 +302,61 @@ local function init()
         fs:SetAlpha(0);
         fs:Hide();
 
-        local animGroup = fs:CreateAnimationGroup();
-        animGroup:SetToFinalAlpha(false);
+        local anim_group = fs:CreateAnimationGroup();
+        anim_group:SetToFinalAlpha(false);
 
-        local trans = animGroup:CreateAnimation("Translation"); ---@cast trans Translation
+        local trans = anim_group:CreateAnimation("Translation"); ---@cast trans Translation
         trans:SetOrder(1);
         trans:SetDuration(configs.scrollduration);
         trans:SetOffset(0, scroll_height);
         trans:SetSmoothing("NONE");
 
-        local fadeOut = animGroup:CreateAnimation("Alpha"); ---@cast fadeOut Alpha
-        fadeOut:SetOrder(1);
-        fadeOut:SetStartDelay(configs.fadestarttime);
-        fadeOut:SetDuration(fade_duration);
-        fadeOut:SetFromAlpha(1);
-        fadeOut:SetToAlpha(0);
+        local fade_out = anim_group:CreateAnimation("Alpha"); ---@cast fade_out Alpha
+        fade_out:SetOrder(1);
+        fade_out:SetStartDelay(configs.fadestarttime);
+        fade_out:SetDuration(fade_duration);
+        fade_out:SetFromAlpha(1);
+        fade_out:SetToAlpha(0);
 
-        local critGroup = fs:CreateAnimationGroup();
+        local crit_group = fs:CreateAnimationGroup();
 
-        local scaleUp = critGroup:CreateAnimation("Scale"); ---@cast scaleUp Scale
-        scaleUp:SetOrder(1);
-        scaleUp:SetOrigin("CENTER", 0, 0);
-        scaleUp:SetDuration(configs.critscaletime);
-        scaleUp:SetScaleFrom(1, 1);
-        scaleUp:SetScaleTo(configs.critscale, configs.critscale);
+        local scale_up = crit_group:CreateAnimation("Scale"); ---@cast scale_up Scale
+        scale_up:SetOrder(1);
+        scale_up:SetOrigin("CENTER", 0, 0);
+        scale_up:SetDuration(configs.critscaletime);
+        scale_up:SetScaleFrom(1, 1);
+        scale_up:SetScaleTo(configs.critscale, configs.critscale);
 
-        local scaleDown = critGroup:CreateAnimation("Scale"); ---@cast scaleDown Scale
-        scaleDown:SetOrder(2);
-        scaleDown:SetOrigin("CENTER", 0, 0);
-        scaleDown:SetDuration(crit_shrink_duration);
-        scaleDown:SetScaleFrom(configs.critscale, configs.critscale);
-        scaleDown:SetScaleTo(1, 1);
+        local scale_down = crit_group:CreateAnimation("Scale"); ---@cast scale_down Scale
+        scale_down:SetOrder(2);
+        scale_down:SetOrigin("CENTER", 0, 0);
+        scale_down:SetDuration(crit_shrink_duration);
+        scale_down:SetScaleFrom(configs.critscale, configs.critscale);
+        scale_down:SetScaleTo(1, 1);
 
         local item = {
             fs = fs,
-            animGroup = animGroup,
+            anim_group = anim_group,
             trans = trans,
-            critGroup = critGroup,
+            crit_group = crit_group,
             active = false,
-            startTime = 0,
-            baseY = 0,
-            travelHeight = scroll_height,
-            isCrit = false,
-            lineHeight = font_size + configs.linepadding,
+            start_time = 0,
+            base_y = 0,
+            travel_height = scroll_height,
+            is_crit = false,
+            line_height = font_size + configs.linepadding,
         };
 
-        animGroup:SetScript("OnFinished", function()
+        anim_group:SetScript("OnFinished", function()
             release_item(item);
         end);
 
         text_pool[i] = item;
     end
 
-    local libasConfig = LibStub:GetLibrary("LibasConfig", true);
-    if libasConfig then
-        libasConfig.load_position(main_frame, "asFixCombatText", AFCT_Position);
+    local libasconfig = LibStub:GetLibrary("LibasConfig", true);
+    if libasconfig then
+        libasconfig.load_position(main_frame, "asFixCombatText", AFCT_Position);
     end
 
     update_active_unit();

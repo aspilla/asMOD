@@ -155,6 +155,7 @@ The functional descriptions for each addon are organized on their respective Cur
 | asDotFilter           | Tracks boss and focus debuffs                   |      [Link](https://www.curseforge.com/wow/addons/asdotfilter)      |      [Link](https://github.com/aspilla/asMOD/tree/main/asDotFilter)      |
 | asFirestarter         | Firestarter and Scorch Alerts                   |     [Link](https://www.curseforge.com/wow/addons/asfirestarter)     |     [Link](https://github.com/aspilla/asMOD/tree/main/asFirestarter)     |
 | asFixChat             | `Tab` channel switching and URL copy            |       [Link](https://www.curseforge.com/wow/addons/asfixchat)       |       [Link](https://github.com/aspilla/asMOD/tree/main/asFixChat)       |
+| asFixCombatText       | Upward-scrolling incoming damage/heal text      |    [Link](https://www.curseforge.com/wow/addons/asfixcombattext)    |    [Link](https://github.com/aspilla/asMOD/tree/main/asFixCombatText)    |
 | asFixHotkey           | Shortens action bar hotkey text                 |      [Link](https://www.curseforge.com/wow/addons/asfixhotkey)      |      [Link](https://github.com/aspilla/asMOD/tree/main/asFixHotkey)      |
 | asFixUnitFrame        | Hides specific default unit frame elements      |    [Link](https://www.curseforge.com/wow/addons/asfixunitframe)     |    [Link](https://github.com/aspilla/asMOD/tree/main/asFixUnitFrame)     |
 | asGCDBar              | Global Cooldown (GCD) progress bar              |       [Link](https://www.curseforge.com/wow/addons/asgcdbar)        |       [Link](https://github.com/aspilla/asMOD/tree/main/asGCDBar)        |
@@ -434,6 +435,7 @@ CurseForge Link에 각 애드온의 기능 설명이 정리 되어 있어, 반�
 | asDotFilter           | 보스/주시 디버프를 추적                  |      [링크](https://www.curseforge.com/wow/addons/asdotfilter)      |      [링크](https://github.com/aspilla/asMOD/tree/main/asDotFilter)      |
 | asFirestarter         | 방화광 및 불태우기 알림                  |     [링크](https://www.curseforge.com/wow/addons/asfirestarter)     |     [링크](https://github.com/aspilla/asMOD/tree/main/asFirestarter)     |
 | asFixChat             | `Tab` 채팅 채널 전환, `URL 복사` 지원    |       [링크](https://www.curseforge.com/wow/addons/asfixchat)       |       [링크](https://github.com/aspilla/asMOD/tree/main/asFixChat)       |
+| asFixCombatText       | 받는 피해/치유량 상향 스크롤 전투 텍스트 |    [링크](https://www.curseforge.com/wow/addons/asfixcombattext)    |    [링크](https://github.com/aspilla/asMOD/tree/main/asFixCombatText)    |
 | asFixHotkey           | 액션바 단축키 텍스트를 축약              |      [링크](https://www.curseforge.com/wow/addons/asfixhotkey)      |      [링크](https://github.com/aspilla/asMOD/tree/main/asFixHotkey)      |
 | asFixUnitFrame        | 블리자드 기본 유닛 프레임 기능 숨김      |    [링크](https://www.curseforge.com/wow/addons/asfixunitframe)     |    [링크](https://github.com/aspilla/asMOD/tree/main/asFixUnitFrame)     |
 | asGCDBar              | 전역 재사용 대기시간(GCD) 표시 바        |       [링크](https://www.curseforge.com/wow/addons/asgcdbar)        |       [링크](https://github.com/aspilla/asMOD/tree/main/asGCDBar)        |

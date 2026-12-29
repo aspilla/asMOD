@@ -2,6 +2,12 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 261229 Update
+
+### asFixCombatText
+- Added display support for `ABSORB`, `BLOCK`, and `RESIST` events using default UI localized labels (`-<amount> - <label>`).
+- Changed frame strata to `LOW`.
+
 ## 261228 Update
 
 ### asFixCombatText
