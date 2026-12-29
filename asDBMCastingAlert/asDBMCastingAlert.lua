@@ -1,4 +1,6 @@
 local _, ns = ...;
+local version = select(4, GetBuildInfo());
+local is1220 = version and version >= 120200;
 
 ---@class ADCAFrameTemplate : Frame
 ---@field icon Texture
@@ -34,19 +36,6 @@ local main_frame = nil;
 local castingunits = {};
 
 local zero_duration = C_DurationUtil.CreateDuration();
-
-local function eval_targeted_alpha(istargeted)
-    if not issecretvalue(istargeted) then
-        return istargeted and 1 or 0;
-    end
-    if hasallsecretcaps and Enum.SecretCapability and Enum.SecretCapability.Toggle then
-        if hasallsecretcaps(istargeted, Enum.SecretCapability.Toggle) then
-            return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-        end
-        return 0;
-    end
-    return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-end
 
 local function show_raidicon(unit, markframe)
     local raidicon = GetRaidTargetIndex(unit);
@@ -158,9 +147,11 @@ local function on_update()
                 local alpha = C_CurveUtil.EvaluateColorValueFromBoolean(isimportant, 1, 0);
                 castbar.important:SetAlpha(alpha);
 
-                local istargeted = UnitIsUnit(unit .. "target", "player");
-                alpha = eval_targeted_alpha(istargeted);
-                castbar.targetedindi:SetAlpha(alpha);
+                if not is1220 then
+                    local istargeted = UnitIsUnit(unit .. "target", "player");
+                    alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+                    castbar.targetedindi:SetAlpha(alpha);
+                end
 
                 alpha = C_CurveUtil.EvaluateColorValueFromBoolean(castingInfo.notInterruptible, 1, 0);
                 castbar.notinterruptable:SetAlpha(alpha);
@@ -224,11 +215,13 @@ local function update_castbar(castbar)
     castbar.updatecount = castbar.updatecount + 1;
 
     if castbar.updatecount > 3 then
-        castbar.targetedindi:SetText(targetedtexts[castbar.targetedinditype]);
-        castbar.targetedinditype = (castbar.targetedinditype + 1);
+        if not is1220 then
+            castbar.targetedindi:SetText(targetedtexts[castbar.targetedinditype]);
+            castbar.targetedinditype = (castbar.targetedinditype + 1);
 
-        if castbar.targetedinditype == 3 then
-            castbar.targetedinditype = 1;
+            if castbar.targetedinditype == 3 then
+                castbar.targetedinditype = 1;
+            end
         end
 
         if castbar.important:IsShown() then
@@ -334,7 +327,11 @@ local function setup_castbar()
     castbar.targetedindi = castbar:CreateFontString(nil, "ARTWORK");
     castbar.targetedindi:SetFont(configs.font, configs.namesize + 1, "OUTLINE");
     castbar.targetedindi:SetPoint("LEFT", castbar, "RIGHT", 0, 1);
-    castbar.targetedindi:Show();
+    if is1220 then
+        castbar.targetedindi:Hide();
+    else
+        castbar.targetedindi:Show();
+    end
 
     castbar.targetname = castbar.bar:CreateFontString(nil, "ARTWORK");
     castbar.targetname:SetFont(configs.font, configs.namesize);

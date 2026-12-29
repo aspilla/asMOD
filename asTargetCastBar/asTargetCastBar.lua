@@ -1,4 +1,6 @@
 ﻿local _, ns = ...;
+local version = select(4, GetBuildInfo());
+local is1220 = version and version >= 120200;
 
 ---@class ATCBFrameTemplate: Frame
 ---@field icon Texture
@@ -121,7 +123,11 @@ local function setup_castbar()
 
     castbar.targetedindi = castbar:CreateFontString(nil, "ARTWORK");
     castbar.targetedindi:SetPoint("LEFT", castbar, "RIGHT", 0, 1);
-    castbar.targetedindi:Show();
+    if is1220 then
+        castbar.targetedindi:Hide();
+    else
+        castbar.targetedindi:Show();
+    end
 
 
     castbar.start = 0;
@@ -160,19 +166,6 @@ local function hide_castbar(castbar)
     castbar.notinterruptable:SetAlpha(0);
 end
 
-
-local function eval_targeted_alpha(istargeted)
-    if not issecretvalue(istargeted) then
-        return istargeted and 1 or 0;
-    end
-    if hasallsecretcaps and Enum.SecretCapability and Enum.SecretCapability.Toggle then
-        if hasallsecretcaps(istargeted, Enum.SecretCapability.Toggle) then
-            return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-        end
-        return 0;
-    end
-    return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-end
 
 local function show_raidicon(unit, markframe)
     local raidicon = GetRaidTargetIndex(unit);
@@ -284,9 +277,11 @@ local function check_casting(castbar, event, interuptedby, complete)
             local alpha = C_CurveUtil.EvaluateColorValueFromBoolean(isimportant, 1, 0);
             castbar.important:SetAlpha(alpha);
 
-            local istargeted = UnitIsUnit(unit .. "target", "player");
-            alpha = eval_targeted_alpha(istargeted);
-            castbar.targetedindi:SetAlpha(alpha);
+            if not is1220 then
+                local istargeted = UnitIsUnit(unit .. "target", "player");
+                alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+                castbar.targetedindi:SetAlpha(alpha);
+            end
 
             alpha = C_CurveUtil.EvaluateColorValueFromBoolean(notInterruptible, 1, 0);
             castbar.notinterruptable:SetAlpha(alpha);
@@ -429,11 +424,13 @@ local function update_castbar(castbar)
     updatecount = updatecount + 1;
 
     if updatecount > 3 then
-        castbar.targetedindi:SetText(targetedtexts[castbar.targetedinditype]);
-        castbar.targetedinditype = (castbar.targetedinditype + 1);
+        if not is1220 then
+            castbar.targetedindi:SetText(targetedtexts[castbar.targetedinditype]);
+            castbar.targetedinditype = (castbar.targetedinditype + 1);
 
-        if castbar.targetedinditype == 3 then
-            castbar.targetedinditype = 1;
+            if castbar.targetedinditype == 3 then
+                castbar.targetedinditype = 1;
+            end
         end
 
         if castbar.important:IsShown() then

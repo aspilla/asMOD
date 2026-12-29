@@ -74,11 +74,6 @@ local function set_cooldownframe(cooldown, durationobject, enable)
     end
 end
 
-local coolcurve = C_CurveUtil.CreateCurve();
-coolcurve:AddPoint(0.0, 0);
-coolcurve:AddPoint(1.5, 0);
-coolcurve:AddPoint(1.6, 1);
-
 local function show_interruptspell(frame, spellid, alpha, unit)
     local spellInfo = C_Spell.GetSpellInfo(spellid);
 

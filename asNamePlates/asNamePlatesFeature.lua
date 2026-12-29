@@ -1,4 +1,6 @@
 local _, ns = ...;
+local version = select(4, GetBuildInfo());
+local is1220 = version and version >= 120200;
 
 function ns.update_power(asframe)
     if not ns.options.ShowPower then
@@ -208,43 +210,34 @@ local targetedtexts = {};
 targetedtexts[1] = CreateAtlasMarkup("QuestLegendary", 16, 16, 0, 0, 255, 0, 0);
 targetedtexts[2] = CreateAtlasMarkup("QuestLegendary", 16, 16, 0, 0);
 
-local function eval_targeted_alpha(istargeted)
-    if not issecretvalue(istargeted) then
-        return istargeted and 1 or 0;
-    end
-    if hasallsecretcaps and Enum.SecretCapability and Enum.SecretCapability.Toggle then
-        if hasallsecretcaps(istargeted, Enum.SecretCapability.Toggle) then
-            return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-        end
-        return 0;
-    end
-    return C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
-end
-
 function ns.update_targeted(asframe)
     if not ns.options.ShowTargeted then
         return;
     end
 
-    asframe.targetedindi:SetText(targetedtexts[asframe.targetedinditype]);
-    asframe.targetedinditype = (asframe.targetedinditype + 1);
+    if not is1220 then
+        asframe.targetedindi:SetText(targetedtexts[asframe.targetedinditype]);
+        asframe.targetedinditype = (asframe.targetedinditype + 1);
 
-    if asframe.targetedinditype == 3 then
-        asframe.targetedinditype = 1;
-    end
+        if asframe.targetedinditype == 3 then
+            asframe.targetedinditype = 1;
+        end
 
-    if not ns.istanker then
-        if C_CurveUtil and C_CurveUtil.EvaluateColorValueFromBoolean then
-            local istargeted = UnitIsUnit(asframe.unit .. "target", "player");
-            asframe.targetedindi:SetAlpha(eval_targeted_alpha(istargeted));
+        if not ns.istanker then
+            if C_CurveUtil and C_CurveUtil.EvaluateColorValueFromBoolean then
+                local istargeted = UnitIsUnit(asframe.unit .. "target", "player");
+                local alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+                asframe.targetedindi:SetAlpha(alpha);
+            end
+        elseif asframe.casticon:IsShown() then
+            if C_CurveUtil and C_CurveUtil.EvaluateColorValueFromBoolean then
+                local istargeted = UnitIsUnit(asframe.unit .. "target", "player");
+                local alpha = C_CurveUtil.EvaluateColorValueFromBoolean(istargeted, 1, 0);
+                asframe.targetedindi:SetAlpha(alpha);
+            end
+        else
+            asframe.targetedindi:SetAlpha(0);
         end
-    elseif asframe.casticon:IsShown() then
-        if C_CurveUtil and C_CurveUtil.EvaluateColorValueFromBoolean then
-            local istargeted = UnitIsUnit(asframe.unit .. "target", "player");
-            asframe.targetedindi:SetAlpha(eval_targeted_alpha(istargeted));
-        end
-    else
-        asframe.targetedindi:SetAlpha(0);
     end
 
     if asframe.importantshowtype == 1 then
