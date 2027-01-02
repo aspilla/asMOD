@@ -13,6 +13,10 @@ local function setup_max_combo(max, index)
     if max == 0 then
         return;
     end
+
+    if ns.maxcombos[index] == max then
+        return;
+    end
     
     ns.maxcombos[index] = max;
 
@@ -39,6 +43,10 @@ local function check_spellcooldown(spellid, index)
     if chargeinfo and durationinfo and not issecretvalue(chargeinfo.currentCharges) then
         setup_max_combo(chargeinfo.maxCharges, index);
 
+        if not ns.maxcombos[index] then
+            return;
+        end
+
         local combobars = ns.combobars[index];
 
         for i = 1, ns.maxcombos[index] do
@@ -59,16 +67,11 @@ local function check_spellcooldown(spellid, index)
     end
 end
 
-local function update_spell()
+function ns.update_spell()
     if not ns.ready then
-        return;
-    end
-    if not IsFlying("player") then
         return;
     end
 
     check_spellcooldown(372608, 1);
     check_spellcooldown(425782, 2);
 end
-
-C_Timer.NewTicker(0.2, update_spell);

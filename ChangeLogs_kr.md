@@ -2,6 +2,12 @@
 
 https://github.com/aspilla/asMOD/blob/main/ChangeLogs_kr.md
 
+## 270102 Update
+
+### asSkyRide
+- `C_PlayerInfo.GetGlidingInfo()` 및 하늘 비행/탑승 이벤트를 사용해 실제 하늘 비행 탑승 시에만 동작하도록 개선 (던전 내 공중 부양 기믹, 안정 비행 등에서 잘못 표시되던 문제 수정)
+- 상시 실행되던 타이머를 제거하고 하늘 비행 활성 시에만 단일 타이머로 갱신되도록 개선하며, 최대 충전 수 변동이 없을 때 바 재초기화를 생략하도록 최적화
+
 ## 261230 Update
 
 ### 12.2.0 패치 대응

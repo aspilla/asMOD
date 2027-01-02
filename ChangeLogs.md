@@ -2,6 +2,12 @@
 
 https://github.com/aspilla/asmod/blob/main/ChangeLogs.md
 
+## 270102 Update
+
+### asSkyRide
+- Improved Skyriding detection using `C_PlayerInfo.GetGlidingInfo()` and gliding/mount events so the bar only appears while actually mounted on Skyriding (fixes false display during dungeon floating/flying mechanics and steady flight).
+- Replaced always-running background tickers with a single ticker that runs only while Skyriding is active, and avoided redundant charge bar resets when max charges have not changed.
+
 ## 261230 Update
 
 ### Patch 12.2.0 Support

@@ -17,6 +17,55 @@ ns.configs  = {
 ns.frame    = CreateFrame("Frame", nil, UIParent);
 ns.ready    = false;
 
+local eventFrame = CreateFrame("Frame");
+local updateTicker = nil;
+
+function ns.is_skyriding()
+    local isGliding, canGlide = C_PlayerInfo.GetGlidingInfo();
+    return (canGlide or isGliding) and not UnitOnTaxi("player");
+end
+
+local function stop_updater()
+    if updateTicker then
+        updateTicker:Cancel();
+        updateTicker = nil;
+    end
+end
+
+local function update_all()
+    if not ns.ready then
+        return;
+    end
+
+    if not ns.is_skyriding() then
+        ns.frame:Hide();
+        stop_updater();
+        return;
+    end
+
+    ns.frame:Show();
+    ns.update_speed();
+    ns.update_spell();
+end
+
+local function check_skyriding_state()
+    if not ns.ready then
+        return;
+    end
+
+    if ns.is_skyriding() then
+        ns.frame:Show();
+        ns.update_speed();
+        ns.update_spell();
+        if not updateTicker then
+            updateTicker = C_Timer.NewTicker(0.2, update_all);
+        end
+    else
+        ns.frame:Hide();
+        stop_updater();
+    end
+end
+
 local function init_addon()
     ns.setup_option();
 
@@ -25,7 +74,7 @@ local function init_addon()
     ns.frame:SetWidth(ns.options.BarWidth)
     ns.frame:SetHeight(ns.options.PowerBarHeight)
     ns.frame:SetFrameLevel(9600);
-    ns.frame:Show();
+    ns.frame:Hide();
 
     ns.bar = CreateFrame("StatusBar", nil, ns.frame)
     ns.bar:SetStatusBarTexture("RaidFrame-Hp-Fill")
@@ -120,6 +169,15 @@ local function init_addon()
     end
 
     ns.ready = true;
+
+    eventFrame:RegisterEvent("PLAYER_CAN_GLIDE_CHANGED");
+    eventFrame:RegisterEvent("PLAYER_IS_GLIDING_CHANGED");
+    eventFrame:RegisterEvent("PLAYER_MOUNT_DISPLAY_CHANGED");
+    eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD");
+    eventFrame:RegisterEvent("UPDATE_BONUS_ACTIONBAR");
+    eventFrame:SetScript("OnEvent", check_skyriding_state);
+
+    check_skyriding_state();
 end
 
 C_Timer.After(0.5, init_addon);
